@@ -1,0 +1,44 @@
+=== 1. ACCURACY, DECISION TIME & WOLPAW ITR ===
+                                        method  accuracy_pct  decision_ms  itr_imagery_bpm  itr_with_2s_cue_bpm
+                Baseline 4-seed (fixed 800 ms)        57.781      800.000            1.316                0.376
+               Baseline 4-seed (fixed 1500 ms)        58.812     1500.000            0.901                0.386
+               Baseline 4-seed (fixed 3000 ms)        59.270     3000.000            0.499                0.299
+               Baseline 4-seed (fixed 4000 ms)        58.860     4000.000            0.342                0.228
+  Sanity (fixed, no-ea) — Cascade (early exit)        59.663     1410.838            1.153                0.477
+Sanity (fixed, no-ea) — Cascade (full 4000 ms)        61.414     4000.000            0.569                0.379
+   Arm A (personalized) — Cascade (early exit)        59.663     1410.838            1.153                0.477
+ Arm A (personalized) — Cascade (full 4000 ms)        61.414     4000.000            0.569                0.379
+    Arm B (init 8class) — Cascade (early exit)        59.814     1464.697            1.146                0.484
+  Arm B (init 8class) — Cascade (full 4000 ms)        62.019     4000.000            0.631                0.421
+
+=== 2. PER-SUBJECT PAIRED DELTAS & 95% BOOTSTRAP CIs (vs. 4-seed baseline) ===
+                 arm  window_ms  baseline_pct  arm_pct  mean_delta_pp  ci95_low_pp  ci95_high_pp subjects_improved  p_value
+Arm A (personalized)        800        57.781   57.919          0.138       -0.217         0.502             11/18    0.479
+Arm A (personalized)       1500        58.812   58.720         -0.092       -0.478         0.322              6/18    0.672
+Arm A (personalized)       3000        59.270   59.546          0.276       -0.008         0.592             11/18    0.098
+Arm A (personalized)       4000        58.860   58.735         -0.125       -0.492         0.232              8/18    0.516
+ Arm B (init 8class)        800        57.781   57.723         -0.058       -0.595         0.505              9/18    0.845
+ Arm B (init 8class)       1500        58.812   58.569         -0.243       -0.806         0.275              9/18    0.413
+ Arm B (init 8class)       3000        59.270   59.888          0.618        0.091         1.170             12/18    0.043
+ Arm B (init 8class)       4000        58.860   59.343          0.482       -0.135         1.076             14/18    0.150
+
+=== 3. WITHIN-JOINT (5 pairs) vs. BETWEEN-JOINT (23 pairs) — ARM B vs. 4-SEED BASELINE ===
+ window_ms     pair_type  n_pairs  baseline_pct  arm_b_pct  delta_pp  ci95_low_pp  ci95_high_pp subjects_improved  p_value
+       800  within-joint        5        56.389     56.667     0.278       -0.997         1.552             10/18    0.685
+       800 between-joint       23        58.084     57.953    -0.131       -0.690         0.476              7/18    0.673
+      1500  within-joint        5        57.003     56.667    -0.337       -1.361         0.722              9/18    0.543
+      1500 between-joint       23        59.205     58.982    -0.223       -0.846         0.384              7/18    0.501
+      3000  within-joint        5        58.295     59.333     1.038        0.274         1.799             13/18    0.020
+      3000 between-joint       23        59.482     60.009     0.527       -0.039         1.127             10/18    0.105
+      4000  within-joint        5        57.372     57.181    -0.191       -1.142         0.681             10/18    0.702
+      4000 between-joint       23        59.184     59.813     0.629       -0.019         1.252             13/18    0.080
+
+=== 4. WINNER'S CURSE & STAGE 1 SCREEN AGREEMENT (per subject, 5 folds each) ===
+Overall 8-class inner val = 24.24% | test = 20.16% | mean gap = +4.08 pp | kept baseline = 90/90 | MI/Fisher agree = 67.8%
+
+=== 5. SANITY ARM CELL-LEVEL AUDIT vs. SEED-42 BASELINE ===
+ window_ms  total_cells  exact_zero_cells  exact_zero_pct  nonzero_cells  mean_delta_pp  max_abs_diff_pp
+       800          504               465          92.262             39         -0.002             3.75
+      1500          504               461          91.468             43          0.030             3.75
+      3000          504               451          89.484             53          0.050             6.25
+      4000          504               452          89.683             52          0.025             3.75
