@@ -1,0 +1,4 @@
+Arm,JobID,Shards,Total_GPU_hrs,GPU_Util_Mean_%,GPU_Util_Max_%,VRAM_Mean_MiB,VRAM_Peak_MiB,Power_Mean_W,Power_Max_W,Temp_Mean_C,Est_Energy_kWh
+"Sanity (fixed, no-ea)",62318864,10,5.83,88.4,97,1521.0,1887,253.9,292.1,49.2,1.481
+Arm A (personalized),62318873,10,16.47,89.6,100,1637.0,3101,248.6,314.4,48.9,4.095
+Arm B (init 8class),62318875,10,17.24,89.3,100,1633.0,3101,246.0,312.9,51.1,4.242

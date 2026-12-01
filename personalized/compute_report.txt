@@ -1,0 +1,11 @@
+=== GPU USAGE SUMMARY (A100-SXM4-40GB) ===
+                  Arm    JobID  Shards  Total_GPU_hrs  GPU_Util_Mean_%  GPU_Util_Max_%  VRAM_Mean_MiB  VRAM_Peak_MiB  Power_Mean_W  Power_Max_W  Temp_Mean_C  Est_Energy_kWh
+Sanity (fixed, no-ea) 62318864      10           5.83             88.4              97         1521.0           1887         253.9        292.1         49.2           1.481
+ Arm A (personalized) 62318873      10          16.47             89.6             100         1637.0           3101         248.6        314.4         48.9           4.095
+  Arm B (init 8class) 62318875      10          17.24             89.3             100         1633.0           3101         246.0        312.9         51.1           4.242
+
+=== SECTION TIMING BREAKDOWN (sum across all 90 units) ===
+                  Arm  Units  Total_Compute_hrs  Mean_Unit_min Stage1_Band_min(%) Stage2_Search_min(%) Stage3_Prep_min(%) Stage3_8Class_min(%) Stage3_Pairs_min(%) Cascade_min(%) Other_Eval_min(%)
+Sanity (fixed, no-ea)     90               5.76           3.84         0.0 (0.0%)           0.0 (0.0%)         0.0 (0.0%)           0.0 (0.0%)       322.5 (93.3%)     9.0 (2.6%)       14.2 (4.1%)
+ Arm A (personalized)     90              16.40          10.93        24.8 (2.5%)        615.6 (62.6%)         0.0 (0.0%)           0.0 (0.0%)       320.6 (32.6%)     9.0 (0.9%)       13.7 (1.4%)
+  Arm B (init 8class)     90              17.17          11.45        24.5 (2.4%)        615.6 (59.8%)         0.0 (0.0%)          45.1 (4.4%)       320.7 (31.1%)     8.7 (0.8%)       15.5 (1.5%)

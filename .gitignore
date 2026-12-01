@@ -23,3 +23,7 @@ validation/
 cache/
 envs/
 .DS_Store
+
+# Local EEG datasets and editor/index metadata
+Data/
+._dbindex_/

@@ -1,0 +1,149 @@
+===== MERGE: SANITY ARM (fixed, no-ea) =====
+merging 90 units from /pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/Data/mi_cmp_fixed_noea
+
+========================================================================
+ARM: fixed | ea=False | init=scratch
+mean pair accuracy by window (over pairs and subjects):
+window_ms
+800     57.92
+1500    58.72
+3000    59.55
+4000    58.74
+
+cascade over the four windows:
+  accuracy with early exit : 59.66%
+  accuracy, no early exit  : 61.41%
+  mean decision time       : 1411 ms (full window 4000 ms)
+
+========================================================================
+COMPARISON vs baseline (/pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/Data/mi_cmp_baseline)
+matched cells: 2016 of 2016 here, 2016 in baseline (pair x subject x window; only matched cells are compared)
+
+ window_ms  baseline  this_arm  delta_pp subjects_better pairs_better  p_value  max_abs_cell_diff
+       800    57.922    57.919    -0.002            6/18        13/28    1.000               3.75
+      1500    58.690    58.720     0.030           10/18        20/28    0.349               3.75
+      3000    59.497    59.546     0.050           11/18        18/28    0.047               6.25
+      4000    58.710    58.735     0.025            6/18        14/28    0.377               3.75
+
+p_value: paired sign-flip permutation test across subjects, two-sided, not corrected for the four windows.
+Wrote per_fold.csv, all_pairs_per_subject.csv, configs.csv, cascade.csv, vs_baseline_*.csv -> /pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/Data/mi_cmp_fixed_noea
+
+===== MERGE: ARM A (personalized) =====
+merging 90 units from /pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/Data/mi_cmp_personalized
+
+========================================================================
+ARM: personalized | ea=True | init=scratch
+mean pair accuracy by window (over pairs and subjects):
+window_ms
+800     57.92
+1500    58.72
+3000    59.55
+4000    58.74
+
+cascade over the four windows:
+  accuracy with early exit : 59.66%
+  accuracy, no early exit  : 61.41%
+  mean decision time       : 1411 ms (full window 4000 ms)
+
+FACTOR STABILITY (same choice in >= 4 of 5 folds)
+  band     : stable for 18/18 subjects | modal levels {'4-40': 18}
+  temporal : stable for 18/18 subjects | modal levels {'fast': 18}
+  channels : stable for 18/18 subjects | modal levels {'bilateral': 18}
+  n_spat   : stable for 18/18 subjects | modal levels {'40': 18}
+
+SAFEGUARD: baseline configuration kept in 90/90 units; subjects that left it in >= 4 of 5 folds: 0/18
+
+8-class accuracy of the chosen config: val 24.24%, test 20.16% (chance 12.5%)
+selection gap: +4.08 pp (val minus test; large = search fitted noise)
+band screen: MI and Fisher agreed in 68% of units
+
+========================================================================
+COMPARISON vs baseline (/pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/Data/mi_cmp_baseline)
+matched cells: 2016 of 2016 here, 2016 in baseline (pair x subject x window; only matched cells are compared)
+
+ window_ms  baseline  this_arm  delta_pp subjects_better pairs_better  p_value  max_abs_cell_diff
+       800    57.922    57.919    -0.002            6/18        13/28    1.000               3.75
+      1500    58.690    58.720     0.030           10/18        20/28    0.349               3.75
+      3000    59.497    59.546     0.050           11/18        18/28    0.047               6.25
+      4000    58.710    58.735     0.025            6/18        14/28    0.377               3.75
+
+p_value: paired sign-flip permutation test across subjects, two-sided, not corrected for the four windows.
+Wrote per_fold.csv, all_pairs_per_subject.csv, configs.csv, cascade.csv, vs_baseline_*.csv -> /pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/Data/mi_cmp_personalized
+
+===== MERGE: ARM B (personalized + 8class init) =====
+merging 90 units from /pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/Data/mi_cmp_personalized_ft8
+
+========================================================================
+ARM: personalized | ea=True | init=8class
+mean pair accuracy by window (over pairs and subjects):
+window_ms
+800     57.72
+1500    58.57
+3000    59.89
+4000    59.34
+
+cascade over the four windows:
+  accuracy with early exit : 59.81%
+  accuracy, no early exit  : 62.02%
+  mean decision time       : 1465 ms (full window 4000 ms)
+
+FACTOR STABILITY (same choice in >= 4 of 5 folds)
+  band     : stable for 18/18 subjects | modal levels {'4-40': 18}
+  temporal : stable for 18/18 subjects | modal levels {'fast': 18}
+  channels : stable for 18/18 subjects | modal levels {'bilateral': 18}
+  n_spat   : stable for 18/18 subjects | modal levels {'40': 18}
+
+SAFEGUARD: baseline configuration kept in 90/90 units; subjects that left it in >= 4 of 5 folds: 0/18
+
+8-class accuracy of the chosen config: val 24.24%, test 20.16% (chance 12.5%)
+selection gap: +4.08 pp (val minus test; large = search fitted noise)
+band screen: MI and Fisher agreed in 68% of units
+
+========================================================================
+COMPARISON vs baseline (/pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/Data/mi_cmp_baseline)
+matched cells: 2016 of 2016 here, 2016 in baseline (pair x subject x window; only matched cells are compared)
+
+ window_ms  baseline  this_arm  delta_pp subjects_better pairs_better  p_value  max_abs_cell_diff
+       800    57.922    57.723    -0.198            6/18        12/28    0.620              16.25
+      1500    58.690    58.569    -0.122            7/18        12/28    0.765              17.50
+      3000    59.497    59.888     0.392           12/18        19/28    0.074              17.50
+      4000    58.710    59.343     0.632           13/18        18/28    0.093              15.00
+
+p_value: paired sign-flip permutation test across subjects, two-sided, not corrected for the four windows.
+Wrote per_fold.csv, all_pairs_per_subject.csv, configs.csv, cascade.csv, vs_baseline_*.csv -> /pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/Data/mi_cmp_personalized_ft8
+
+===== 4-SEED BASELINE COMPARISON: ARM A =====
+cells: 2016 in new arm, 2016 in baseline, 2016 matched
+
+baseline = mean of 4 seed run(s); subjects = 18
+
+ window_ms  baseline    new  gain_pp subjects_better  p_value  gain_min_seed  gain_max_seed  seed_sd_pp
+       800    57.781 57.919    0.138           11/18    0.479         -0.002          0.320       0.628
+      1500    58.812 58.720   -0.092            6/18    0.672         -0.384          0.144       1.027
+      3000    59.270 59.546    0.276           11/18    0.098          0.050          0.538       0.733
+      4000    58.860 58.735   -0.125            8/18    0.516         -0.317          0.064       0.643
+
+gain_pp        new arm minus baseline, averaged over subjects (percentage points)
+p_value        exact paired sign-flip test across subjects, two-sided,
+               not corrected for the four windows
+gain_min/max   the same gain measured against each baseline seed separately
+seed_sd_pp     how much one subject's 28-pair mean moves between baseline seeds
+               (median over subjects). A gain should be clearly larger than this.
+
+===== 4-SEED BASELINE COMPARISON: ARM B =====
+cells: 2016 in new arm, 2016 in baseline, 2016 matched
+
+baseline = mean of 4 seed run(s); subjects = 18
+
+ window_ms  baseline    new  gain_pp subjects_better  p_value  gain_min_seed  gain_max_seed  seed_sd_pp
+       800    57.781 57.723   -0.058            9/18    0.845         -0.198          0.124       0.628
+      1500    58.812 58.569   -0.243            9/18    0.413         -0.536         -0.007       1.027
+      3000    59.270 59.888    0.618           12/18    0.043          0.392          0.880       0.733
+      4000    58.860 59.343    0.482           14/18    0.150          0.290          0.672       0.643
+
+gain_pp        new arm minus baseline, averaged over subjects (percentage points)
+p_value        exact paired sign-flip test across subjects, two-sided,
+               not corrected for the four windows
+gain_min/max   the same gain measured against each baseline seed separately
+seed_sd_pp     how much one subject's 28-pair mean moves between baseline seeds
+               (median over subjects). A gain should be clearly larger than this.

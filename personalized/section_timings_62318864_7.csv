@@ -1,0 +1,10 @@
+subject,fold,arm,ea,init,stage1_s,stage2_s,stage3_prep_s,stage3_8class_s,stage3_pairs_s,stage3_eval_s,cascade_s,other_s,total_s
+2,2,fixed,False,scratch,0.0,0.0,0.014,0.0,215.616,63.825,6.192,0.0,231.393
+4,2,fixed,False,scratch,0.0,0.0,0.017,0.0,213.174,63.67,5.623,0.0,227.881
+6,2,fixed,False,scratch,0.0,0.0,0.018,0.0,213.809,63.719,5.947,0.0,228.745
+8,2,fixed,False,scratch,0.0,0.0,0.018,0.0,212.847,63.654,6.077,0.0,227.874
+10,2,fixed,False,scratch,0.0,0.0,0.018,0.0,213.112,63.653,6.079,0.0,228.177
+12,2,fixed,False,scratch,0.0,0.0,0.018,0.0,214.179,63.755,5.914,0.0,229.253
+14,2,fixed,False,scratch,0.0,0.0,0.018,0.0,213.232,63.646,6.1,0.0,228.405
+16,2,fixed,False,scratch,0.0,0.0,0.018,0.0,214.025,63.695,6.008,0.0,229.16
+18,2,fixed,False,scratch,0.0,0.0,0.018,0.0,214.115,63.762,5.921,0.0,229.17
