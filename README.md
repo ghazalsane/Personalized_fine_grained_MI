@@ -18,15 +18,6 @@ Research implementations in run_shallow_all.py and run_personalized.py.
   (30 GPU jobs) and committed their outputs, GPU and timing logs and result
   summaries (commits of Nov 30).
 
-Note on the commit history: the scripts in `personalized/` were written by
-Ghazal Rahmani. They were committed by Shahnewaz Ahmed in `ff1584b` together
-with the run outputs, and are identical to the files Ghazal shared with the team
-on Nov 30. The first versions of `run_shallow_all.py` and `run_personalized.py`
-are in commit `b80ade9` (Nov 15).
-
-`run_personalized.py` at the top level is that first version. The reported
-results were produced with `personalized/run_personalized.py`.
-
 ## Verified ShallowConvNet baseline results
 
 The original [seed-42 baseline, job 61441374](results/shallowconvnet/job-61441374/README.md)
