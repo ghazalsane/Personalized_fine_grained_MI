@@ -2,6 +2,31 @@
 
 Research implementations in run_shallow_all.py and run_personalized.py.
 
+## Authorship and contributions
+
+- **Ghazal Rahmani**: proposed the per-person personalization idea and designed
+  the framework (band screen, settings search with safeguard, 8-class starting
+  model, window cascade) and the comparison protocol. Wrote the experiment code:
+  `run_shallow_all.py`, `run_personalized.py`, `check_folds.py`,
+  `check_alignment.py`, `compare_to_baseline.py`, `trim_extra_trials.py`, the
+  original `aggregate_seeds.py`, `submit_seeds.sh` and `submit_personalized.sh`,
+  and the run instructions in `docs/run-instructions/`.
+- **Anis Amtout**: ran the ShallowConvNet baseline and the three seed repeats on
+  Perlmutter and published the verified baseline result packages
+  (commits of Nov 17 to Nov 26).
+- **Shahnewaz Ahmed**: ran the sanity, Arm A and Arm B runs on Perlmutter
+  (30 GPU jobs) and committed their outputs, GPU and timing logs and result
+  summaries (commits of Nov 30).
+
+Note on the commit history: the scripts in `personalized/` were written by
+Ghazal Rahmani. They were committed by Shahnewaz Ahmed in `ff1584b` together
+with the run outputs, and are identical to the files Ghazal shared with the team
+on Nov 30. The first versions of `run_shallow_all.py` and `run_personalized.py`
+are in commit `b80ade9` (Nov 15).
+
+`run_personalized.py` at the top level is that first version. The reported
+results were produced with `personalized/run_personalized.py`.
+
 ## Verified ShallowConvNet baseline results
 
 The original [seed-42 baseline, job 61441374](results/shallowconvnet/job-61441374/README.md)
