@@ -1,0 +1,113 @@
+task,comparison,window_ms,ref_pct,arm_pct,mean_delta_pp,ci95_low_pp,ci95_high_pp,subjects_improved,p_value
+28-pair,Stage 4: Full (Arm A3) vs. Baseline 4-seed,800,57.781,53.078,-4.704,-6.643,-2.879,4/18,0.0002
+28-pair,Stage 4: Full (Arm A3) vs. Baseline 4-seed,1500,58.812,53.819,-4.993,-6.579,-3.374,2/18,0.0001
+28-pair,Stage 4: Full (Arm A3) vs. Baseline 4-seed,3000,59.27,54.162,-5.109,-7.232,-3.284,1/18,0.0
+28-pair,Stage 4: Full (Arm A3) vs. Baseline 4-seed,4000,58.86,53.636,-5.224,-7.461,-3.2,2/18,0.0001
+28-pair,Stage 4: Full (Arm A3) vs. Arm B (init 8class),800,57.723,53.078,-4.645,-6.446,-2.894,3/18,0.0002
+28-pair,Stage 4: Full (Arm A3) vs. Arm B (init 8class),1500,58.569,53.819,-4.75,-6.161,-3.366,1/18,0.0
+28-pair,Stage 4: Full (Arm A3) vs. Arm B (init 8class),3000,59.888,54.162,-5.727,-7.736,-4.005,0/18,0.0
+28-pair,Stage 4: Full (Arm A3) vs. Arm B (init 8class),4000,59.343,53.636,-5.707,-8.011,-3.638,2/18,0.0
+28-pair,Stage 4: Full (Arm A3) [Pair-FT] vs. Baseline 4-seed,800,57.781,55.439,-2.343,-3.638,-1.142,3/18,0.0015
+28-pair,Stage 4: Full (Arm A3) [Pair-FT] vs. Baseline 4-seed,1500,58.812,54.648,-4.164,-5.344,-2.896,2/18,0.0001
+28-pair,Stage 4: Full (Arm A3) [Pair-FT] vs. Baseline 4-seed,3000,59.27,54.928,-4.342,-5.831,-2.896,2/18,0.0
+28-pair,Stage 4: Full (Arm A3) [Pair-FT] vs. Baseline 4-seed,4000,58.86,54.906,-3.955,-5.242,-2.731,1/18,0.0
+28-pair,Stage 4: Full (Arm A3) [Pair-FT] vs. Arm B (init 8class),800,57.723,55.439,-2.284,-3.544,-1.064,4/18,0.0033
+28-pair,Stage 4: Full (Arm A3) [Pair-FT] vs. Arm B (init 8class),1500,58.569,54.648,-3.921,-5.02,-2.803,1/18,0.0
+28-pair,Stage 4: Full (Arm A3) [Pair-FT] vs. Arm B (init 8class),3000,59.888,54.928,-4.96,-6.354,-3.621,1/18,0.0
+28-pair,Stage 4: Full (Arm A3) [Pair-FT] vs. Arm B (init 8class),4000,59.343,54.906,-4.437,-5.893,-2.964,2/18,0.0001
+28-pair,Stage 4: Full (no EA) [Pair-FT] vs. Baseline 4-seed,800,57.781,57.644,-0.138,-0.928,0.668,8/18,0.7456
+28-pair,Stage 4: Full (no EA) [Pair-FT] vs. Baseline 4-seed,1500,58.812,58.584,-0.228,-0.755,0.299,9/18,0.4184
+28-pair,Stage 4: Full (no EA) [Pair-FT] vs. Baseline 4-seed,3000,59.27,59.618,0.348,-0.369,1.047,10/18,0.362
+28-pair,Stage 4: Full (no EA) [Pair-FT] vs. Baseline 4-seed,4000,58.86,59.008,0.148,-0.53,0.791,11/18,0.6776
+28-pair,Stage 4: Full (no EA) [Pair-FT] vs. Arm B (init 8class),800,57.723,57.644,-0.079,-0.682,0.563,8/18,0.8129
+28-pair,Stage 4: Full (no EA) [Pair-FT] vs. Arm B (init 8class),1500,58.569,58.584,0.015,-0.687,0.697,9/18,0.9737
+28-pair,Stage 4: Full (no EA) [Pair-FT] vs. Arm B (init 8class),3000,59.888,59.618,-0.27,-1.128,0.605,8/18,0.5636
+28-pair,Stage 4: Full (no EA) [Pair-FT] vs. Arm B (init 8class),4000,59.343,59.008,-0.335,-1.233,0.58,7/18,0.4963
+8-class,Stage 4: Full (Arm A3) vs. Single-Subject (no EA),800,19.444,14.67,-4.774,-6.128,-3.299,1/18,0.0001
+8-class,Stage 4: Full (Arm A3) vs. Single-Subject (no EA),1500,18.628,15.26,-3.368,-5.243,-1.493,3/18,0.0032
+8-class,Stage 4: Full (Arm A3) vs. Single-Subject (no EA),3000,20.833,15.226,-5.608,-8.056,-3.49,1/18,0.0
+8-class,Stage 4: Full (Arm A3) vs. Single-Subject (no EA),4000,20.087,14.41,-5.677,-7.552,-3.993,0/18,0.0
+4-joint,Stage 4: Full (Arm A3) vs. Single-Subject (no EA),800,38.663,33.802,-4.861,-6.684,-3.003,1/18,0.0001
+4-joint,Stage 4: Full (Arm A3) vs. Single-Subject (no EA),1500,36.944,34.167,-2.778,-4.375,-1.181,4/18,0.005
+4-joint,Stage 4: Full (Arm A3) vs. Single-Subject (no EA),3000,37.413,33.819,-3.594,-6.059,-1.181,6/18,0.0133
+4-joint,Stage 4: Full (Arm A3) vs. Single-Subject (no EA),4000,36.562,32.378,-4.184,-6.25,-2.031,4/18,0.0024
+28-pair,Stage 4: Full (Arm A3) vs. Single-Subject (no EA),800,58.492,53.078,-5.414,-7.247,-3.487,4/18,0.0002
+28-pair,Stage 4: Full (Arm A3) vs. Single-Subject (no EA),1500,58.671,53.819,-4.851,-6.741,-3.093,1/18,0.0001
+28-pair,Stage 4: Full (Arm A3) vs. Single-Subject (no EA),3000,60.06,54.162,-5.898,-8.299,-3.765,1/18,0.0
+28-pair,Stage 4: Full (Arm A3) vs. Single-Subject (no EA),4000,59.474,53.636,-5.838,-8.053,-3.857,1/18,0.0
+8-class,Stage 4: Full (Arm A3) vs. Single-Subject (+EA),800,14.757,14.67,-0.087,-1.424,1.198,10/18,0.9204
+8-class,Stage 4: Full (Arm A3) vs. Single-Subject (+EA),1500,16.076,15.26,-0.816,-2.361,0.573,10/18,0.3319
+8-class,Stage 4: Full (Arm A3) vs. Single-Subject (+EA),3000,16.562,15.226,-1.337,-3.125,0.365,7/18,0.1786
+8-class,Stage 4: Full (Arm A3) vs. Single-Subject (+EA),4000,16.597,14.41,-2.188,-3.767,-0.781,2/18,0.0103
+4-joint,Stage 4: Full (Arm A3) vs. Single-Subject (+EA),800,34.531,33.802,-0.729,-2.535,1.128,9/18,0.4648
+4-joint,Stage 4: Full (Arm A3) vs. Single-Subject (+EA),1500,35.33,34.167,-1.163,-3.576,1.267,8/18,0.3654
+4-joint,Stage 4: Full (Arm A3) vs. Single-Subject (+EA),3000,34.601,33.819,-0.781,-2.795,0.99,8/18,0.4613
+4-joint,Stage 4: Full (Arm A3) vs. Single-Subject (+EA),4000,33.576,32.378,-1.198,-3.177,1.024,5/18,0.3004
+28-pair,Stage 4: Full (Arm A3) vs. Single-Subject (+EA),800,53.604,53.078,-0.526,-1.969,0.888,7/18,0.5013
+28-pair,Stage 4: Full (Arm A3) vs. Single-Subject (+EA),1500,53.926,53.819,-0.107,-1.21,1.014,10/18,0.8591
+28-pair,Stage 4: Full (Arm A3) vs. Single-Subject (+EA),3000,55.506,54.162,-1.344,-3.244,0.278,8/18,0.1719
+28-pair,Stage 4: Full (Arm A3) vs. Single-Subject (+EA),4000,55.548,53.636,-1.912,-3.343,-0.541,5/18,0.0188
+8-class,Stage 4: Full (Arm A3) vs. Stage 4: Shared Backbone Only,800,14.444,14.67,0.226,-0.365,0.833,10/18,0.5075
+8-class,Stage 4: Full (Arm A3) vs. Stage 4: Shared Backbone Only,1500,14.583,15.26,0.677,-0.104,1.354,13/18,0.1014
+8-class,Stage 4: Full (Arm A3) vs. Stage 4: Shared Backbone Only,3000,15.104,15.226,0.122,-0.642,0.92,9/18,0.8029
+8-class,Stage 4: Full (Arm A3) vs. Stage 4: Shared Backbone Only,4000,14.583,14.41,-0.174,-0.868,0.59,5/18,0.6865
+4-joint,Stage 4: Full (Arm A3) vs. Stage 4: Shared Backbone Only,800,33.472,33.802,0.33,-0.556,1.146,11/18,0.4885
+4-joint,Stage 4: Full (Arm A3) vs. Stage 4: Shared Backbone Only,1500,34.497,34.167,-0.33,-1.51,0.833,8/18,0.6189
+4-joint,Stage 4: Full (Arm A3) vs. Stage 4: Shared Backbone Only,3000,34.358,33.819,-0.538,-1.406,0.434,5/18,0.2936
+4-joint,Stage 4: Full (Arm A3) vs. Stage 4: Shared Backbone Only,4000,32.569,32.378,-0.191,-1.128,0.677,6/18,0.7157
+28-pair,Stage 4: Full (Arm A3) vs. Stage 4: Shared Backbone Only,800,52.607,53.078,0.471,0.119,0.821,15/18,0.0203
+28-pair,Stage 4: Full (Arm A3) vs. Stage 4: Shared Backbone Only,1500,53.028,53.819,0.791,0.31,1.277,13/18,0.0069
+28-pair,Stage 4: Full (Arm A3) vs. Stage 4: Shared Backbone Only,3000,54.097,54.162,0.064,-0.275,0.414,9/18,0.736
+28-pair,Stage 4: Full (Arm A3) vs. Stage 4: Shared Backbone Only,4000,53.413,53.636,0.223,-0.112,0.57,10/18,0.2362
+8-class,Stage 4: Full (Arm A3) vs. Control: Shuffled FiLM (Full),800,14.861,14.67,-0.191,-0.677,0.26,6/18,0.501
+8-class,Stage 4: Full (Arm A3) vs. Control: Shuffled FiLM (Full),1500,14.705,15.26,0.556,-0.156,1.233,11/18,0.1555
+8-class,Stage 4: Full (Arm A3) vs. Control: Shuffled FiLM (Full),3000,15.017,15.226,0.208,-0.208,0.59,10/18,0.3653
+8-class,Stage 4: Full (Arm A3) vs. Control: Shuffled FiLM (Full),4000,14.444,14.41,-0.035,-0.382,0.33,7/18,0.9256
+28-pair,Stage 4: Full (Arm A3) vs. Control: Shuffled FiLM (Full),800,53.085,53.078,-0.007,-0.233,0.211,8/18,0.9665
+28-pair,Stage 4: Full (Arm A3) vs. Control: Shuffled FiLM (Full),1500,53.752,53.819,0.067,-0.253,0.382,10/18,0.7005
+28-pair,Stage 4: Full (Arm A3) vs. Control: Shuffled FiLM (Full),3000,54.286,54.162,-0.124,-0.317,0.084,7/18,0.2613
+28-pair,Stage 4: Full (Arm A3) vs. Control: Shuffled FiLM (Full),4000,53.609,53.636,0.027,-0.184,0.226,10/18,0.8195
+8-class,Stage 4: FiLM Only (2 scalars) vs. Control: Shuffled FiLM (FiLM-only),800,14.201,14.236,0.035,-0.417,0.486,8/18,0.9416
+8-class,Stage 4: FiLM Only (2 scalars) vs. Control: Shuffled FiLM (FiLM-only),1500,14.653,14.635,-0.017,-0.573,0.503,7/18,1.0
+8-class,Stage 4: FiLM Only (2 scalars) vs. Control: Shuffled FiLM (FiLM-only),3000,14.913,14.965,0.052,-0.191,0.295,8/18,0.7935
+8-class,Stage 4: FiLM Only (2 scalars) vs. Control: Shuffled FiLM (FiLM-only),4000,14.774,14.271,-0.503,-1.094,0.087,6/18,0.1413
+28-pair,Stage 4: FiLM Only (2 scalars) vs. Control: Shuffled FiLM (FiLM-only),800,52.488,52.54,0.052,-0.241,0.342,8/18,0.7508
+28-pair,Stage 4: FiLM Only (2 scalars) vs. Control: Shuffled FiLM (FiLM-only),1500,53.341,53.123,-0.218,-0.588,0.151,7/18,0.2788
+28-pair,Stage 4: FiLM Only (2 scalars) vs. Control: Shuffled FiLM (FiLM-only),3000,54.055,53.951,-0.104,-0.228,0.017,6/18,0.1364
+28-pair,Stage 4: FiLM Only (2 scalars) vs. Control: Shuffled FiLM (FiLM-only),4000,53.371,52.986,-0.384,-0.751,-0.01,5/18,0.0664
+8-class,Stage 4: Full + Theta (3 scalars) vs. Control: Shuffled Theta,800,14.931,14.549,-0.382,-0.781,0.052,5/18,0.1147
+8-class,Stage 4: Full + Theta (3 scalars) vs. Control: Shuffled Theta,1500,14.965,14.896,-0.069,-0.451,0.295,8/18,0.7865
+8-class,Stage 4: Full + Theta (3 scalars) vs. Control: Shuffled Theta,3000,15.174,15.312,0.139,-0.33,0.59,10/18,0.6148
+8-class,Stage 4: Full + Theta (3 scalars) vs. Control: Shuffled Theta,4000,14.705,14.688,-0.017,-0.365,0.312,8/18,1.0
+28-pair,Stage 4: Full + Theta (3 scalars) vs. Control: Shuffled Theta,800,52.932,53.078,0.146,-0.191,0.503,10/18,0.4333
+28-pair,Stage 4: Full + Theta (3 scalars) vs. Control: Shuffled Theta,1500,53.693,53.827,0.134,-0.144,0.422,9/18,0.3883
+28-pair,Stage 4: Full + Theta (3 scalars) vs. Control: Shuffled Theta,3000,54.115,54.301,0.186,0.032,0.352,11/18,0.047
+28-pair,Stage 4: Full + Theta (3 scalars) vs. Control: Shuffled Theta,4000,53.636,53.514,-0.122,-0.288,0.042,7/18,0.1955
+8-class,Stage 4: Full (no EA) vs. Stage 4: Full (Arm A3),800,14.67,16.059,1.389,-0.017,2.743,13/18,0.0808
+8-class,Stage 4: Full (no EA) vs. Stage 4: Full (Arm A3),1500,15.26,15.712,0.451,-0.764,1.736,9/18,0.5201
+8-class,Stage 4: Full (no EA) vs. Stage 4: Full (Arm A3),3000,15.226,16.302,1.076,-0.538,2.812,9/18,0.2468
+8-class,Stage 4: Full (no EA) vs. Stage 4: Full (Arm A3),4000,14.41,17.431,3.021,1.493,4.757,13/18,0.0019
+4-joint,Stage 4: Full (no EA) vs. Stage 4: Full (Arm A3),800,33.802,35.104,1.302,-0.33,3.108,8/18,0.1739
+4-joint,Stage 4: Full (no EA) vs. Stage 4: Full (Arm A3),1500,34.167,34.566,0.399,-1.076,1.858,9/18,0.6243
+4-joint,Stage 4: Full (no EA) vs. Stage 4: Full (Arm A3),3000,33.819,34.74,0.92,-2.118,3.767,11/18,0.566
+4-joint,Stage 4: Full (no EA) vs. Stage 4: Full (Arm A3),4000,32.378,35.0,2.622,0.92,4.306,14/18,0.0097
+28-pair,Stage 4: Full (no EA) vs. Stage 4: Full (Arm A3),800,53.078,55.68,2.602,1.518,3.767,14/18,0.0002
+28-pair,Stage 4: Full (no EA) vs. Stage 4: Full (Arm A3),1500,53.819,55.739,1.92,0.471,3.44,14/18,0.024
+28-pair,Stage 4: Full (no EA) vs. Stage 4: Full (Arm A3),3000,54.162,55.992,1.83,0.523,3.259,12/18,0.0207
+28-pair,Stage 4: Full (no EA) vs. Stage 4: Full (Arm A3),4000,53.636,56.426,2.79,1.29,4.387,14/18,0.0029
+8-class,Stage 4: Full (no EA) vs. Single-Subject (no EA),800,19.444,16.059,-3.385,-5.26,-1.615,4/18,0.0019
+8-class,Stage 4: Full (no EA) vs. Single-Subject (no EA),1500,18.628,15.712,-2.917,-4.531,-1.476,3/18,0.0008
+8-class,Stage 4: Full (no EA) vs. Single-Subject (no EA),3000,20.833,16.302,-4.531,-7.031,-2.431,3/18,0.0004
+8-class,Stage 4: Full (no EA) vs. Single-Subject (no EA),4000,20.087,17.431,-2.656,-4.028,-1.302,4/18,0.0017
+4-joint,Stage 4: Full (no EA) vs. Single-Subject (no EA),800,38.663,35.104,-3.559,-5.365,-1.771,2/18,0.0013
+4-joint,Stage 4: Full (no EA) vs. Single-Subject (no EA),1500,36.944,34.566,-2.378,-3.941,-0.816,5/18,0.0112
+4-joint,Stage 4: Full (no EA) vs. Single-Subject (no EA),3000,37.413,34.74,-2.674,-5.417,-0.191,5/18,0.0656
+4-joint,Stage 4: Full (no EA) vs. Single-Subject (no EA),4000,36.562,35.0,-1.562,-3.715,0.694,6/18,0.1941
+28-pair,Stage 4: Full (no EA) vs. Single-Subject (no EA),800,58.492,55.68,-2.812,-4.102,-1.535,3/18,0.0008
+28-pair,Stage 4: Full (no EA) vs. Single-Subject (no EA),1500,58.671,55.739,-2.932,-4.675,-1.319,3/18,0.0032
+28-pair,Stage 4: Full (no EA) vs. Single-Subject (no EA),3000,60.06,55.992,-4.067,-6.513,-2.039,3/18,0.0003
+28-pair,Stage 4: Full (no EA) vs. Single-Subject (no EA),4000,59.474,56.426,-3.048,-4.648,-1.652,3/18,0.0002
+28-pair,Stage 4: Full (no EA) [Pair-FT] vs. Stage 4: Full (no EA),800,55.68,57.644,1.964,0.531,3.485,13/18,0.0212
+28-pair,Stage 4: Full (no EA) [Pair-FT] vs. Stage 4: Full (no EA),1500,55.739,58.584,2.845,1.562,4.087,15/18,0.0007
+28-pair,Stage 4: Full (no EA) [Pair-FT] vs. Stage 4: Full (no EA),3000,55.992,59.618,3.626,1.905,5.585,15/18,0.0003
+28-pair,Stage 4: Full (no EA) [Pair-FT] vs. Stage 4: Full (no EA),4000,56.426,59.008,2.582,1.275,3.968,15/18,0.0011

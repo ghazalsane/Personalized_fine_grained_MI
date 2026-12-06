@@ -1,0 +1,11 @@
+{
+  "total_wall_sec": 973.464,
+  "mean_samples_per_sec": 8950.19,
+  "total_allreduce_calls": 12000,
+  "total_allreduce_mb": 5079.7115,
+  "full_model_equiv_allreduce_mb": 6016.5715,
+  "saved_allreduce_mb": 936.86,
+  "comm_reduction_pct": 16.613,
+  "rank_locality_verified": true,
+  "peak_vram_mib": 990.17
+}

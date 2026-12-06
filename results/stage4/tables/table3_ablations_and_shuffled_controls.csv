@@ -1,0 +1,14 @@
+variant,label,acc_8class_last_win,acc_8class_cascade_full,acc_8class_cascade_ee,dec_ms_8class,acc_4joint_last_win,acc_28pair_last_win,acc_28pair_cascade_full,val_minus_test_8class_pp
+single_subject_noea,Single-Subject (no EA),20.087,23.142,21.441,2372.1,36.562,59.474,61.917,5.087
+single_subject_ea,Single-Subject (+EA),16.597,18.333,17.552,3084.1,33.576,55.548,56.597,3.299
+shared_only,Stage 4: Shared Backbone Only,14.583,15.26,14.931,3151.0,32.569,53.413,54.484,1.684
+adapter_only,Stage 4: Spatial Adapter Only,14.583,15.816,15.486,3146.2,33.194,53.125,54.683,1.684
+offset_only,Stage 4: Latency Offset Only,14.41,15.156,14.965,3123.1,32.778,53.13,54.534,1.701
+film_only,Stage 4: FiLM Only (2 scalars),14.271,15.503,15.243,3167.1,33.49,52.986,54.318,2.118
+full,Stage 4: Full (Arm A3),14.41,15.625,15.434,3151.6,32.378,53.636,54.71,1.997
+full_noea,Stage 4: Full (no EA),17.431,18.142,17.622,2718.1,35.0,56.426,57.919,0.278
+full_sparsity,Stage 4: Full + Sparsity,14.375,15.33,14.948,3191.8,32.431,53.666,54.68,2.24
+full_theta,Stage 4: Full + Theta (3 scalars),14.688,15.365,15.365,3122.6,32.344,53.514,54.762,1.58
+shuffled_film,Control: Shuffled FiLM (Full),14.444,15.122,15.122,3114.6,32.465,53.609,54.71,1.91
+shuffled_film_only,Control: Shuffled FiLM (FiLM-only),14.774,15.955,15.816,3218.1,32.517,53.371,54.568,1.458
+shuffled_theta,Control: Shuffled Theta,14.705,15.451,15.312,3094.2,32.5,53.636,54.625,1.667

@@ -1,0 +1,263 @@
+arm,task,eval_mode,window_ms,accuracy_pct,decision_ms,itr_imagery_bpm,itr_with_2s_cue_bpm
+Baseline 4-seed (A0),28-pair,fixed_800ms,800.0,57.781,800.0,1.316,0.376
+Baseline 4-seed (A0),28-pair,fixed_1500ms,1500.0,58.812,1500.0,0.901,0.386
+Baseline 4-seed (A0),28-pair,fixed_3000ms,3000.0,59.27,3000.0,0.499,0.299
+Baseline 4-seed (A0),28-pair,fixed_4000ms,4000.0,58.86,4000.0,0.342,0.228
+Arm A (Stage 1-2 Search),28-pair,fixed_800ms,800.0,57.919,800.0,1.363,0.389
+Arm A (Stage 1-2 Search),28-pair,fixed_1500ms,1500.0,58.72,1500.0,0.882,0.378
+Arm A (Stage 1-2 Search),28-pair,fixed_3000ms,3000.0,59.546,3000.0,0.529,0.317
+Arm A (Stage 1-2 Search),28-pair,fixed_4000ms,4000.0,58.735,4000.0,0.332,0.221
+Arm A (Stage 1-2 Search),28-pair,cascade_early_exit,1410.8382936507937,59.663,1410.8,1.153,0.477
+Arm A (Stage 1-2 Search),28-pair,cascade_full_4000ms,4000.0,61.414,4000.0,0.569,0.379
+Arm B (Stage 1-2 + 8-class Init),28-pair,fixed_800ms,800.0,57.723,800.0,1.296,0.37
+Arm B (Stage 1-2 + 8-class Init),28-pair,fixed_1500ms,1500.0,58.569,1500.0,0.852,0.365
+Arm B (Stage 1-2 + 8-class Init),28-pair,fixed_3000ms,3000.0,59.888,3000.0,0.568,0.341
+Arm B (Stage 1-2 + 8-class Init),28-pair,fixed_4000ms,4000.0,59.343,4000.0,0.38,0.253
+Arm B (Stage 1-2 + 8-class Init),28-pair,cascade_early_exit,1464.6974206349207,59.814,1464.7,1.146,0.484
+Arm B (Stage 1-2 + 8-class Init),28-pair,cascade_full_4000ms,4000.0,62.019,4000.0,0.631,0.421
+Single-Subject (no EA),8-class,fixed_800ms,800.0,19.444,800.0,2.088,0.597
+Single-Subject (no EA),8-class,fixed_1500ms,1500.0,18.628,1500.0,0.879,0.377
+Single-Subject (no EA),8-class,fixed_3000ms,3000.0,20.833,3000.0,0.785,0.471
+Single-Subject (no EA),8-class,fixed_4000ms,4000.0,20.087,4000.0,0.493,0.329
+Single-Subject (no EA),8-class,cascade_early_exit,2372.065972222222,21.441,2372.1,1.132,0.614
+Single-Subject (no EA),8-class,cascade_full_4000ms,4000.0,23.142,4000.0,0.928,0.618
+Single-Subject (no EA),4-joint,fixed_800ms,800.0,38.663,800.0,4.893,1.398
+Single-Subject (no EA),4-joint,fixed_1500ms,1500.0,36.944,1500.0,2.014,0.863
+Single-Subject (no EA),4-joint,fixed_3000ms,3000.0,37.413,3000.0,1.085,0.651
+Single-Subject (no EA),4-joint,fixed_4000ms,4000.0,36.562,4000.0,0.709,0.473
+Single-Subject (no EA),4-joint,cascade_early_exit,1541.857638888889,40.312,1541.9,3.161,1.376
+Single-Subject (no EA),4-joint,cascade_full_4000ms,4000.0,41.771,4000.0,1.451,0.967
+Single-Subject (no EA),28-pair,fixed_800ms,800.0,58.492,800.0,1.568,0.448
+Single-Subject (no EA),28-pair,fixed_1500ms,1500.0,58.671,1500.0,0.872,0.374
+Single-Subject (no EA),28-pair,fixed_3000ms,3000.0,60.06,3000.0,0.588,0.353
+Single-Subject (no EA),28-pair,fixed_4000ms,4000.0,59.474,4000.0,0.391,0.261
+Single-Subject (no EA),28-pair,cascade_early_exit,1734.546130952381,60.561,1734.5,1.122,0.521
+Single-Subject (no EA),28-pair,cascade_full_4000ms,4000.0,61.917,4000.0,0.621,0.414
+Single-Subject (+EA),8-class,fixed_800ms,800.0,14.757,800.0,0.24,0.069
+Single-Subject (+EA),8-class,fixed_1500ms,1500.0,16.076,1500.0,0.313,0.134
+Single-Subject (+EA),8-class,fixed_3000ms,3000.0,16.562,3000.0,0.2,0.12
+Single-Subject (+EA),8-class,fixed_4000ms,4000.0,16.597,4000.0,0.153,0.102
+Single-Subject (+EA),8-class,cascade_early_exit,3084.1145833333335,17.552,3084.1,0.296,0.18
+Single-Subject (+EA),8-class,cascade_full_4000ms,4000.0,18.333,4000.0,0.3,0.2
+Single-Subject (+EA),4-joint,fixed_800ms,800.0,34.531,800.0,2.44,0.697
+Single-Subject (+EA),4-joint,fixed_1500ms,1500.0,35.33,1500.0,1.521,0.652
+Single-Subject (+EA),4-joint,fixed_3000ms,3000.0,34.601,3000.0,0.66,0.396
+Single-Subject (+EA),4-joint,fixed_4000ms,4000.0,33.576,4000.0,0.398,0.265
+Single-Subject (+EA),4-joint,cascade_early_exit,1568.454861111111,36.25,1568.5,1.716,0.754
+Single-Subject (+EA),4-joint,cascade_full_4000ms,4000.0,38.49,4000.0,0.955,0.637
+Single-Subject (+EA),28-pair,fixed_800ms,800.0,53.604,800.0,0.281,0.08
+Single-Subject (+EA),28-pair,fixed_1500ms,1500.0,53.926,1500.0,0.178,0.076
+Single-Subject (+EA),28-pair,fixed_3000ms,3000.0,55.506,3000.0,0.175,0.105
+Single-Subject (+EA),28-pair,fixed_4000ms,4000.0,55.548,4000.0,0.134,0.089
+Single-Subject (+EA),28-pair,cascade_early_exit,2007.2296626984128,55.372,2007.2,0.249,0.125
+Single-Subject (+EA),28-pair,cascade_full_4000ms,4000.0,56.597,4000.0,0.189,0.126
+Stage 4: Shared Backbone Only,8-class,fixed_800ms,800.0,14.444,800.0,0.179,0.051
+Stage 4: Shared Backbone Only,8-class,fixed_1500ms,1500.0,14.583,1500.0,0.109,0.047
+Stage 4: Shared Backbone Only,8-class,fixed_3000ms,3000.0,15.104,3000.0,0.085,0.051
+Stage 4: Shared Backbone Only,8-class,fixed_4000ms,4000.0,14.583,4000.0,0.041,0.027
+Stage 4: Shared Backbone Only,8-class,cascade_early_exit,3150.9895833333335,14.931,3151.0,0.07,0.043
+Stage 4: Shared Backbone Only,8-class,cascade_full_4000ms,4000.0,15.26,4000.0,0.071,0.047
+Stage 4: Shared Backbone Only,4-joint,fixed_800ms,800.0,33.472,800.0,1.941,0.555
+Stage 4: Shared Backbone Only,4-joint,fixed_1500ms,1500.0,34.497,1500.0,1.292,0.554
+Stage 4: Shared Backbone Only,4-joint,fixed_3000ms,3000.0,34.358,3000.0,0.628,0.377
+Stage 4: Shared Backbone Only,4-joint,fixed_4000ms,4000.0,32.569,4000.0,0.312,0.208
+Stage 4: Shared Backbone Only,4-joint,cascade_early_exit,1679.0625,35.312,1679.1,1.354,0.618
+Stage 4: Shared Backbone Only,4-joint,cascade_full_4000ms,4000.0,37.049,4000.0,0.768,0.512
+Stage 4: Shared Backbone Only,28-pair,fixed_800ms,800.0,52.607,800.0,0.147,0.042
+Stage 4: Shared Backbone Only,28-pair,fixed_1500ms,1500.0,53.028,1500.0,0.106,0.045
+Stage 4: Shared Backbone Only,28-pair,fixed_3000ms,3000.0,54.097,3000.0,0.097,0.058
+Stage 4: Shared Backbone Only,28-pair,fixed_4000ms,4000.0,53.413,4000.0,0.05,0.034
+Stage 4: Shared Backbone Only,28-pair,cascade_early_exit,2019.1344246031747,53.609,2019.1,0.112,0.056
+Stage 4: Shared Backbone Only,28-pair,cascade_full_4000ms,4000.0,54.484,4000.0,0.087,0.058
+Stage 4: Spatial Adapter Only,8-class,fixed_800ms,800.0,13.993,800.0,0.107,0.03
+Stage 4: Spatial Adapter Only,8-class,fixed_1500ms,1500.0,14.896,1500.0,0.144,0.062
+Stage 4: Spatial Adapter Only,8-class,fixed_3000ms,3000.0,15.399,3000.0,0.104,0.063
+Stage 4: Spatial Adapter Only,8-class,fixed_4000ms,4000.0,14.583,4000.0,0.041,0.027
+Stage 4: Spatial Adapter Only,8-class,cascade_early_exit,3146.1979166666665,15.486,3146.2,0.105,0.064
+Stage 4: Spatial Adapter Only,8-class,cascade_full_4000ms,4000.0,15.816,4000.0,0.102,0.068
+Stage 4: Spatial Adapter Only,4-joint,fixed_800ms,800.0,33.854,800.0,2.115,0.604
+Stage 4: Spatial Adapter Only,4-joint,fixed_1500ms,1500.0,33.785,1500.0,1.111,0.476
+Stage 4: Spatial Adapter Only,4-joint,fixed_3000ms,3000.0,33.872,3000.0,0.566,0.34
+Stage 4: Spatial Adapter Only,4-joint,fixed_4000ms,4000.0,33.194,4000.0,0.364,0.243
+Stage 4: Spatial Adapter Only,4-joint,cascade_early_exit,1712.4131944444443,35.399,1712.4,1.35,0.623
+Stage 4: Spatial Adapter Only,4-joint,cascade_full_4000ms,4000.0,38.021,4000.0,0.892,0.595
+Stage 4: Spatial Adapter Only,28-pair,fixed_800ms,800.0,52.897,800.0,0.182,0.052
+Stage 4: Spatial Adapter Only,28-pair,fixed_1500ms,1500.0,53.686,1500.0,0.157,0.067
+Stage 4: Spatial Adapter Only,28-pair,fixed_3000ms,3000.0,54.273,3000.0,0.106,0.063
+Stage 4: Spatial Adapter Only,28-pair,fixed_4000ms,4000.0,53.125,4000.0,0.042,0.028
+Stage 4: Spatial Adapter Only,28-pair,cascade_early_exit,1971.5997023809523,54.02,1971.6,0.142,0.071
+Stage 4: Spatial Adapter Only,28-pair,cascade_full_4000ms,4000.0,54.683,4000.0,0.095,0.063
+Stage 4: Latency Offset Only,8-class,fixed_800ms,800.0,14.757,800.0,0.24,0.069
+Stage 4: Latency Offset Only,8-class,fixed_1500ms,1500.0,14.653,1500.0,0.117,0.05
+Stage 4: Latency Offset Only,8-class,fixed_3000ms,3000.0,14.462,3000.0,0.049,0.029
+Stage 4: Latency Offset Only,8-class,fixed_4000ms,4000.0,14.41,4000.0,0.035,0.023
+Stage 4: Latency Offset Only,8-class,cascade_early_exit,3123.0555555555557,14.965,3123.1,0.073,0.045
+Stage 4: Latency Offset Only,8-class,cascade_full_4000ms,4000.0,15.156,4000.0,0.066,0.044
+Stage 4: Latency Offset Only,4-joint,fixed_800ms,800.0,33.333,800.0,1.88,0.537
+Stage 4: Latency Offset Only,4-joint,fixed_1500ms,1500.0,34.41,1500.0,1.269,0.544
+Stage 4: Latency Offset Only,4-joint,fixed_3000ms,3000.0,33.438,3000.0,0.514,0.308
+Stage 4: Latency Offset Only,4-joint,fixed_4000ms,4000.0,32.778,4000.0,0.329,0.219
+Stage 4: Latency Offset Only,4-joint,cascade_early_exit,1702.795138888889,35.243,1702.8,1.318,0.606
+Stage 4: Latency Offset Only,4-joint,cascade_full_4000ms,4000.0,37.431,4000.0,0.816,0.544
+Stage 4: Latency Offset Only,28-pair,fixed_800ms,800.0,52.827,800.0,0.173,0.049
+Stage 4: Latency Offset Only,28-pair,fixed_1500ms,1500.0,53.256,1500.0,0.122,0.052
+Stage 4: Latency Offset Only,28-pair,fixed_3000ms,3000.0,53.762,3000.0,0.082,0.049
+Stage 4: Latency Offset Only,28-pair,fixed_4000ms,4000.0,53.13,4000.0,0.042,0.028
+Stage 4: Latency Offset Only,28-pair,cascade_early_exit,2004.4345238095239,53.832,2004.4,0.127,0.064
+Stage 4: Latency Offset Only,28-pair,cascade_full_4000ms,4000.0,54.534,4000.0,0.089,0.059
+Stage 4: FiLM Only (2 scalars),8-class,fixed_800ms,800.0,14.236,800.0,0.144,0.041
+Stage 4: FiLM Only (2 scalars),8-class,fixed_1500ms,1500.0,14.635,1500.0,0.115,0.049
+Stage 4: FiLM Only (2 scalars),8-class,fixed_3000ms,3000.0,14.965,3000.0,0.076,0.046
+Stage 4: FiLM Only (2 scalars),8-class,fixed_4000ms,4000.0,14.271,4000.0,0.03,0.02
+Stage 4: FiLM Only (2 scalars),8-class,cascade_early_exit,3167.0833333333335,15.243,3167.1,0.089,0.054
+Stage 4: FiLM Only (2 scalars),8-class,cascade_full_4000ms,4000.0,15.503,4000.0,0.084,0.056
+Stage 4: FiLM Only (2 scalars),4-joint,fixed_800ms,800.0,33.073,800.0,1.767,0.505
+Stage 4: FiLM Only (2 scalars),4-joint,fixed_1500ms,1500.0,34.688,1500.0,1.343,0.576
+Stage 4: FiLM Only (2 scalars),4-joint,fixed_3000ms,3000.0,34.149,3000.0,0.601,0.361
+Stage 4: FiLM Only (2 scalars),4-joint,fixed_4000ms,4000.0,33.49,4000.0,0.39,0.26
+Stage 4: FiLM Only (2 scalars),4-joint,cascade_early_exit,1751.3368055555557,35.59,1751.3,1.367,0.638
+Stage 4: FiLM Only (2 scalars),4-joint,cascade_full_4000ms,4000.0,37.726,4000.0,0.853,0.569
+Stage 4: FiLM Only (2 scalars),28-pair,fixed_800ms,800.0,52.54,800.0,0.14,0.04
+Stage 4: FiLM Only (2 scalars),28-pair,fixed_1500ms,1500.0,53.123,1500.0,0.113,0.048
+Stage 4: FiLM Only (2 scalars),28-pair,fixed_3000ms,3000.0,53.951,3000.0,0.09,0.054
+Stage 4: FiLM Only (2 scalars),28-pair,fixed_4000ms,4000.0,52.986,4000.0,0.039,0.026
+Stage 4: FiLM Only (2 scalars),28-pair,cascade_early_exit,1998.705357142857,53.467,1998.7,0.104,0.052
+Stage 4: FiLM Only (2 scalars),28-pair,cascade_full_4000ms,4000.0,54.318,4000.0,0.081,0.054
+Stage 4: Full (Arm A3),8-class,fixed_800ms,800.0,14.67,800.0,0.222,0.064
+Stage 4: Full (Arm A3),8-class,fixed_1500ms,1500.0,15.26,1500.0,0.19,0.081
+Stage 4: Full (Arm A3),8-class,fixed_3000ms,3000.0,15.226,3000.0,0.092,0.055
+Stage 4: Full (Arm A3),8-class,fixed_4000ms,4000.0,14.41,4000.0,0.035,0.023
+Stage 4: Full (Arm A3),8-class,cascade_early_exit,3151.597222222222,15.434,3151.6,0.102,0.062
+Stage 4: Full (Arm A3),8-class,cascade_full_4000ms,4000.0,15.625,4000.0,0.09,0.06
+Stage 4: Full (Arm A3),4-joint,fixed_800ms,800.0,33.802,800.0,2.091,0.597
+Stage 4: Full (Arm A3),4-joint,fixed_1500ms,1500.0,34.167,1500.0,1.206,0.517
+Stage 4: Full (Arm A3),4-joint,fixed_3000ms,3000.0,33.819,3000.0,0.56,0.336
+Stage 4: Full (Arm A3),4-joint,fixed_4000ms,4000.0,32.378,4000.0,0.297,0.198
+Stage 4: Full (Arm A3),4-joint,cascade_early_exit,1704.9131944444443,35.92,1704.9,1.49,0.686
+Stage 4: Full (Arm A3),4-joint,cascade_full_4000ms,4000.0,38.09,4000.0,0.901,0.601
+Stage 4: Full (Arm A3),28-pair,fixed_800ms,800.0,53.078,800.0,0.205,0.059
+Stage 4: Full (Arm A3),28-pair,fixed_1500ms,1500.0,53.819,1500.0,0.169,0.072
+Stage 4: Full (Arm A3),28-pair,fixed_3000ms,3000.0,54.162,3000.0,0.1,0.06
+Stage 4: Full (Arm A3),28-pair,fixed_4000ms,4000.0,53.636,4000.0,0.057,0.038
+Stage 4: Full (Arm A3),28-pair,cascade_early_exit,1981.1656746031747,54.045,1981.2,0.143,0.071
+Stage 4: Full (Arm A3),28-pair,cascade_full_4000ms,4000.0,54.71,4000.0,0.096,0.064
+Stage 4: Full (Arm A3) [Pair-FT],28-pair,fixed_800ms,800.0,55.439,800.0,0.641,0.183
+Stage 4: Full (Arm A3) [Pair-FT],28-pair,fixed_1500ms,1500.0,54.648,1500.0,0.25,0.107
+Stage 4: Full (Arm A3) [Pair-FT],28-pair,fixed_3000ms,3000.0,54.928,3000.0,0.14,0.084
+Stage 4: Full (Arm A3) [Pair-FT],28-pair,fixed_4000ms,4000.0,54.906,4000.0,0.104,0.07
+Stage 4: Full (Arm A3) [Pair-FT],28-pair,cascade_early_exit,1772.9017857142858,56.657,1772.9,0.434,0.204
+Stage 4: Full (Arm A3) [Pair-FT],28-pair,cascade_full_4000ms,4000.0,57.626,4000.0,0.253,0.168
+Stage 4: Full (no EA),8-class,fixed_800ms,800.0,16.059,800.0,0.582,0.166
+Stage 4: Full (no EA),8-class,fixed_1500ms,1500.0,15.712,1500.0,0.254,0.109
+Stage 4: Full (no EA),8-class,fixed_3000ms,3000.0,16.302,3000.0,0.176,0.106
+Stage 4: Full (no EA),8-class,fixed_4000ms,4000.0,17.431,4000.0,0.218,0.145
+Stage 4: Full (no EA),8-class,cascade_early_exit,2718.0729166666665,17.622,2718.1,0.345,0.199
+Stage 4: Full (no EA),8-class,cascade_full_4000ms,4000.0,18.142,4000.0,0.282,0.188
+Stage 4: Full (no EA),4-joint,fixed_800ms,800.0,35.104,800.0,2.732,0.781
+Stage 4: Full (no EA),4-joint,fixed_1500ms,1500.0,34.566,1500.0,1.311,0.562
+Stage 4: Full (no EA),4-joint,fixed_3000ms,3000.0,34.74,3000.0,0.679,0.407
+Stage 4: Full (no EA),4-joint,fixed_4000ms,4000.0,35.0,4000.0,0.536,0.357
+Stage 4: Full (no EA),4-joint,cascade_early_exit,1504.0104166666667,36.649,1504.0,1.914,0.821
+Stage 4: Full (no EA),4-joint,cascade_full_4000ms,4000.0,39.201,4000.0,1.054,0.703
+Stage 4: Full (no EA),28-pair,fixed_800ms,800.0,55.68,800.0,0.7,0.2
+Stage 4: Full (no EA),28-pair,fixed_1500ms,1500.0,55.739,1500.0,0.381,0.163
+Stage 4: Full (no EA),28-pair,fixed_3000ms,3000.0,55.992,3000.0,0.208,0.125
+Stage 4: Full (no EA),28-pair,fixed_4000ms,4000.0,56.426,4000.0,0.179,0.119
+Stage 4: Full (no EA),28-pair,cascade_early_exit,1840.78125,56.905,1840.8,0.45,0.216
+Stage 4: Full (no EA),28-pair,cascade_full_4000ms,4000.0,57.919,4000.0,0.273,0.182
+Stage 4: Full (no EA) [Pair-FT],28-pair,fixed_800ms,800.0,57.644,800.0,1.269,0.363
+Stage 4: Full (no EA) [Pair-FT],28-pair,fixed_1500ms,1500.0,58.584,1500.0,0.855,0.366
+Stage 4: Full (no EA) [Pair-FT],28-pair,fixed_3000ms,3000.0,59.618,3000.0,0.537,0.322
+Stage 4: Full (no EA) [Pair-FT],28-pair,fixed_4000ms,4000.0,59.008,4000.0,0.353,0.235
+Stage 4: Full (no EA) [Pair-FT],28-pair,cascade_early_exit,1575.8308531746031,59.673,1575.8,1.034,0.456
+Stage 4: Full (no EA) [Pair-FT],28-pair,cascade_full_4000ms,4000.0,61.622,4000.0,0.59,0.393
+Stage 4: Full + Sparsity,8-class,fixed_800ms,800.0,14.323,800.0,0.158,0.045
+Stage 4: Full + Sparsity,8-class,fixed_1500ms,1500.0,15.208,1500.0,0.183,0.078
+Stage 4: Full + Sparsity,8-class,fixed_3000ms,3000.0,15.243,3000.0,0.094,0.056
+Stage 4: Full + Sparsity,8-class,fixed_4000ms,4000.0,14.375,4000.0,0.033,0.022
+Stage 4: Full + Sparsity,8-class,cascade_early_exit,3191.8055555555557,14.948,3191.8,0.071,0.043
+Stage 4: Full + Sparsity,8-class,cascade_full_4000ms,4000.0,15.33,4000.0,0.075,0.05
+Stage 4: Full + Sparsity,4-joint,fixed_800ms,800.0,33.976,800.0,2.172,0.62
+Stage 4: Full + Sparsity,4-joint,fixed_1500ms,1500.0,34.444,1500.0,1.278,0.548
+Stage 4: Full + Sparsity,4-joint,fixed_3000ms,3000.0,34.358,3000.0,0.628,0.377
+Stage 4: Full + Sparsity,4-joint,fixed_4000ms,4000.0,32.431,4000.0,0.301,0.2
+Stage 4: Full + Sparsity,4-joint,cascade_early_exit,1625.8159722222222,35.816,1625.8,1.534,0.688
+Stage 4: Full + Sparsity,4-joint,cascade_full_4000ms,4000.0,38.021,4000.0,0.892,0.595
+Stage 4: Full + Sparsity,28-pair,fixed_800ms,800.0,52.748,800.0,0.164,0.047
+Stage 4: Full + Sparsity,28-pair,fixed_1500ms,1500.0,53.946,1500.0,0.18,0.077
+Stage 4: Full + Sparsity,28-pair,fixed_3000ms,3000.0,54.345,3000.0,0.109,0.065
+Stage 4: Full + Sparsity,28-pair,fixed_4000ms,4000.0,53.666,4000.0,0.058,0.039
+Stage 4: Full + Sparsity,28-pair,cascade_early_exit,2005.1934523809523,53.889,2005.2,0.131,0.065
+Stage 4: Full + Sparsity,28-pair,cascade_full_4000ms,4000.0,54.68,4000.0,0.095,0.063
+Stage 4: Full + Theta (3 scalars),8-class,fixed_800ms,800.0,14.549,800.0,0.199,0.057
+Stage 4: Full + Theta (3 scalars),8-class,fixed_1500ms,1500.0,14.896,1500.0,0.144,0.062
+Stage 4: Full + Theta (3 scalars),8-class,fixed_3000ms,3000.0,15.312,3000.0,0.098,0.059
+Stage 4: Full + Theta (3 scalars),8-class,fixed_4000ms,4000.0,14.688,4000.0,0.045,0.03
+Stage 4: Full + Theta (3 scalars),8-class,cascade_early_exit,3122.5868055555557,15.365,3122.6,0.098,0.06
+Stage 4: Full + Theta (3 scalars),8-class,cascade_full_4000ms,4000.0,15.365,4000.0,0.076,0.051
+Stage 4: Full + Theta (3 scalars),4-joint,fixed_800ms,800.0,33.854,800.0,2.115,0.604
+Stage 4: Full + Theta (3 scalars),4-joint,fixed_1500ms,1500.0,34.115,1500.0,1.193,0.511
+Stage 4: Full + Theta (3 scalars),4-joint,fixed_3000ms,3000.0,33.698,3000.0,0.545,0.327
+Stage 4: Full + Theta (3 scalars),4-joint,fixed_4000ms,4000.0,32.344,4000.0,0.294,0.196
+Stage 4: Full + Theta (3 scalars),4-joint,cascade_early_exit,1601.3194444444443,35.208,1601.3,1.392,0.619
+Stage 4: Full + Theta (3 scalars),4-joint,cascade_full_4000ms,4000.0,38.247,4000.0,0.922,0.615
+Stage 4: Full + Theta (3 scalars),28-pair,fixed_800ms,800.0,53.078,800.0,0.205,0.059
+Stage 4: Full + Theta (3 scalars),28-pair,fixed_1500ms,1500.0,53.827,1500.0,0.169,0.073
+Stage 4: Full + Theta (3 scalars),28-pair,fixed_3000ms,3000.0,54.301,3000.0,0.107,0.064
+Stage 4: Full + Theta (3 scalars),28-pair,fixed_4000ms,4000.0,53.514,4000.0,0.053,0.036
+Stage 4: Full + Theta (3 scalars),28-pair,cascade_early_exit,1996.686507936508,54.142,1996.7,0.149,0.074
+Stage 4: Full + Theta (3 scalars),28-pair,cascade_full_4000ms,4000.0,54.762,4000.0,0.098,0.066
+Control: Shuffled FiLM (Full),8-class,fixed_800ms,800.0,14.861,800.0,0.262,0.075
+Control: Shuffled FiLM (Full),8-class,fixed_1500ms,1500.0,14.705,1500.0,0.122,0.052
+Control: Shuffled FiLM (Full),8-class,fixed_3000ms,3000.0,15.017,3000.0,0.079,0.048
+Control: Shuffled FiLM (Full),8-class,fixed_4000ms,4000.0,14.444,4000.0,0.036,0.024
+Control: Shuffled FiLM (Full),8-class,cascade_early_exit,3114.6354166666665,15.122,3114.6,0.083,0.05
+Control: Shuffled FiLM (Full),8-class,cascade_full_4000ms,4000.0,15.122,4000.0,0.064,0.043
+Control: Shuffled FiLM (Full),4-joint,fixed_800ms,800.0,33.681,800.0,2.035,0.581
+Control: Shuffled FiLM (Full),4-joint,fixed_1500ms,1500.0,34.462,1500.0,1.283,0.55
+Control: Shuffled FiLM (Full),4-joint,fixed_3000ms,3000.0,33.819,3000.0,0.56,0.336
+Control: Shuffled FiLM (Full),4-joint,fixed_4000ms,4000.0,32.465,4000.0,0.303,0.202
+Control: Shuffled FiLM (Full),4-joint,cascade_early_exit,1663.8368055555557,34.549,1663.8,1.177,0.535
+Control: Shuffled FiLM (Full),4-joint,cascade_full_4000ms,4000.0,37.431,4000.0,0.816,0.544
+Control: Shuffled FiLM (Full),28-pair,fixed_800ms,800.0,53.085,800.0,0.206,0.059
+Control: Shuffled FiLM (Full),28-pair,fixed_1500ms,1500.0,53.752,1500.0,0.163,0.07
+Control: Shuffled FiLM (Full),28-pair,fixed_3000ms,3000.0,54.286,3000.0,0.106,0.064
+Control: Shuffled FiLM (Full),28-pair,fixed_4000ms,4000.0,53.609,4000.0,0.056,0.038
+Control: Shuffled FiLM (Full),28-pair,cascade_early_exit,1960.389384920635,54.053,1960.4,0.145,0.072
+Control: Shuffled FiLM (Full),28-pair,cascade_full_4000ms,4000.0,54.71,4000.0,0.096,0.064
+Control: Shuffled FiLM (FiLM-only),8-class,fixed_800ms,800.0,14.201,800.0,0.138,0.039
+Control: Shuffled FiLM (FiLM-only),8-class,fixed_1500ms,1500.0,14.653,1500.0,0.117,0.05
+Control: Shuffled FiLM (FiLM-only),8-class,fixed_3000ms,3000.0,14.913,3000.0,0.073,0.044
+Control: Shuffled FiLM (FiLM-only),8-class,fixed_4000ms,4000.0,14.774,4000.0,0.049,0.032
+Control: Shuffled FiLM (FiLM-only),8-class,cascade_early_exit,3218.0729166666665,15.816,3218.1,0.126,0.078
+Control: Shuffled FiLM (FiLM-only),8-class,cascade_full_4000ms,4000.0,15.955,4000.0,0.11,0.073
+Control: Shuffled FiLM (FiLM-only),4-joint,fixed_800ms,800.0,33.368,800.0,1.895,0.541
+Control: Shuffled FiLM (FiLM-only),4-joint,fixed_1500ms,1500.0,34.323,1500.0,1.247,0.534
+Control: Shuffled FiLM (FiLM-only),4-joint,fixed_3000ms,3000.0,34.097,3000.0,0.594,0.357
+Control: Shuffled FiLM (FiLM-only),4-joint,fixed_4000ms,4000.0,32.517,4000.0,0.308,0.205
+Control: Shuffled FiLM (FiLM-only),4-joint,cascade_early_exit,1737.951388888889,35.26,1738.0,1.296,0.602
+Control: Shuffled FiLM (FiLM-only),4-joint,cascade_full_4000ms,4000.0,36.84,4000.0,0.743,0.495
+Control: Shuffled FiLM (FiLM-only),28-pair,fixed_800ms,800.0,52.488,800.0,0.134,0.038
+Control: Shuffled FiLM (FiLM-only),28-pair,fixed_1500ms,1500.0,53.341,1500.0,0.129,0.055
+Control: Shuffled FiLM (FiLM-only),28-pair,fixed_3000ms,3000.0,54.055,3000.0,0.095,0.057
+Control: Shuffled FiLM (FiLM-only),28-pair,fixed_4000ms,4000.0,53.371,4000.0,0.049,0.033
+Control: Shuffled FiLM (FiLM-only),28-pair,cascade_early_exit,2032.5124007936508,53.69,2032.5,0.116,0.059
+Control: Shuffled FiLM (FiLM-only),28-pair,cascade_full_4000ms,4000.0,54.568,4000.0,0.09,0.06
+Control: Shuffled Theta,8-class,fixed_800ms,800.0,14.931,800.0,0.277,0.079
+Control: Shuffled Theta,8-class,fixed_1500ms,1500.0,14.965,1500.0,0.152,0.065
+Control: Shuffled Theta,8-class,fixed_3000ms,3000.0,15.174,3000.0,0.089,0.053
+Control: Shuffled Theta,8-class,fixed_4000ms,4000.0,14.705,4000.0,0.046,0.031
+Control: Shuffled Theta,8-class,cascade_early_exit,3094.21875,15.312,3094.2,0.095,0.058
+Control: Shuffled Theta,8-class,cascade_full_4000ms,4000.0,15.451,4000.0,0.081,0.054
+Control: Shuffled Theta,4-joint,fixed_800ms,800.0,33.455,800.0,1.933,0.552
+Control: Shuffled Theta,4-joint,fixed_1500ms,1500.0,34.392,1500.0,1.265,0.542
+Control: Shuffled Theta,4-joint,fixed_3000ms,3000.0,33.819,3000.0,0.56,0.336
+Control: Shuffled Theta,4-joint,fixed_4000ms,4000.0,32.5,4000.0,0.306,0.204
+Control: Shuffled Theta,4-joint,cascade_early_exit,1665.295138888889,34.583,1665.3,1.185,0.538
+Control: Shuffled Theta,4-joint,cascade_full_4000ms,4000.0,37.292,4000.0,0.798,0.532
+Control: Shuffled Theta,28-pair,fixed_800ms,800.0,52.932,800.0,0.186,0.053
+Control: Shuffled Theta,28-pair,fixed_1500ms,1500.0,53.693,1500.0,0.158,0.068
+Control: Shuffled Theta,28-pair,fixed_3000ms,3000.0,54.115,3000.0,0.098,0.059
+Control: Shuffled Theta,28-pair,fixed_4000ms,4000.0,53.636,4000.0,0.057,0.038
+Control: Shuffled Theta,28-pair,cascade_early_exit,1988.921130952381,53.718,1988.9,0.12,0.06
+Control: Shuffled Theta,28-pair,cascade_full_4000ms,4000.0,54.625,4000.0,0.093,0.062
