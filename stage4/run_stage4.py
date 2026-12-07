@@ -193,7 +193,11 @@ def seed_worker(worker_id):
 
 
 def resolve_slurm_master_addr():
-    nodelist = os.environ.get("SLURM_NODELIST") or os.environ.get("SLURM_JOB_NODELIST")
+    nodelist = (
+        os.environ.get("SLURM_STEP_NODELIST")
+        or os.environ.get("SLURM_NODELIST")
+        or os.environ.get("SLURM_JOB_NODELIST")
+    )
     if nodelist:
         try:
             out = subprocess.check_output(
@@ -216,7 +220,9 @@ def init_distributed(backend_override=None):
         rank = int(os.environ["SLURM_PROCID"])
         world_size = int(os.environ["SLURM_NTASKS"])
         local_rank = int(os.environ.get("SLURM_LOCALID", 0))
-        os.environ.setdefault("MASTER_ADDR", resolve_slurm_master_addr())
+        # Always derive MASTER_ADDR from SLURM_STEP_NODELIST so multi-step jobs
+        # using subsets of allocated nodes always connect to Step Rank 0's node.
+        os.environ["MASTER_ADDR"] = resolve_slurm_master_addr()
         job_id = int(os.environ.get("SLURM_JOB_ID", "0") or "0")
         os.environ.setdefault("MASTER_PORT", str(29500 + (job_id % 1000)))
         os.environ["RANK"] = str(rank)
@@ -1676,7 +1682,14 @@ def main():
                 f"world_size ({world_size}) cannot exceed number of subjects ({len(all_subjects)})."
             )
 
-        ch_names = verify_and_get_channel_names(band_roots, all_subjects, bands_needed)
+        if is_main(rank):
+            ch_names = verify_and_get_channel_names(band_roots, all_subjects, bands_needed)
+        else:
+            ch_names = None
+        if world_size > 1 and dist.is_initialized():
+            ch_bcast = [ch_names]
+            dist.broadcast_object_list(ch_bcast, src=0)
+            ch_names = ch_bcast[0]
         owned_subjects = all_subjects[rank::world_size]
 
         folds_run = [int(x) for x in opts.folds.split(",") if x.strip() != ""]

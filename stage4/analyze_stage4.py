@@ -642,7 +642,19 @@ def main():
             )
         )
     df_t5 = pd.DataFrame(sys_rows)
+    existing_t5_path = os.path.join(OUT_TBL, "table5_ddp_scaling_comm_and_telemetry.csv")
+    if (df_t5.empty or not df_t5["run"].str.startswith("scaling/").any()) and os.path.exists(existing_t5_path):
+        prev_t5 = pd.read_csv(existing_t5_path)
+        prev_sc = prev_t5[prev_t5["run"].astype(str).str.startswith("scaling/")]
+        if not prev_sc.empty:
+            drop_cols = [c for c in ("speedup_vs_w1", "parallel_efficiency_pct") if c in prev_sc.columns]
+            df_t5 = pd.concat([df_t5, prev_sc.drop(columns=drop_cols)], ignore_index=True)
     if not df_t5.empty:
+        is_sc = df_t5["run"].str.startswith("scaling/")
+        df_t5 = pd.concat(
+            [df_t5[~is_sc], df_t5[is_sc].sort_values(["world_size", "run"])],
+            ignore_index=True,
+        )
         # Compute speedup relative to W=1 scaling baseline if present
         w1_mask = (df_t5["run"].str.startswith("scaling/")) & (df_t5["world_size"] == 1)
         if w1_mask.any():
@@ -806,12 +818,25 @@ def main():
     if not df_t5.empty:
         fig, axes = plt.subplots(1, 3, figsize=(15.4, 4.7))
         # Panel A: Scaling curve (if scaling runs exist) or throughput by run
-        sc_sub = df_t5[df_t5["run"].str.startswith("scaling/") & (df_t5["comm_mode"] == "private_excluded") & (df_t5["batching_mode"] == "sync_all_subjects")].sort_values("world_size")
+        sc_all = df_t5[df_t5["run"].str.startswith("scaling/")].copy()
+        sc_sub = sc_all[(sc_all["comm_mode"] == "private_excluded") & (sc_all["batching_mode"] == "sync_all_subjects")].sort_values("world_size")
         if len(sc_sub) >= 2:
+            w_ticks = sorted(sc_all["world_size"].astype(int).unique().tolist())
+            max_w = max(w_ticks)
+            w0 = float(sc_sub["world_size"].iloc[0])
+            s0 = float(sc_sub["mean_samples_per_sec"].iloc[0])
+            w_arr = np.asarray(w_ticks, dtype=float)
+            ideal_arr = s0 * (w_arr / w0)
+
             axes[0].plot(sc_sub["world_size"], sc_sub["mean_samples_per_sec"], "-o", color="#1f77b4", lw=2.2, ms=6, label="Federated DDP (sync, priv-excl)")
-            w0 = sc_sub["world_size"].iloc[0]
-            s0 = sc_sub["mean_samples_per_sec"].iloc[0]
-            axes[0].plot(sc_sub["world_size"], s0 * (sc_sub["world_size"] / w0), "--", color="gray", label="Ideal linear scaling")
+            axes[0].plot(w_arr, ideal_arr, "--", color="gray", lw=1.5, label="Ideal linear scaling")
+            if max_w > 4:
+                sharded_bound = s0 * (18.0 / np.ceil(18.0 / w_arr))
+                axes[0].plot(w_arr, sharded_bound, ":", color="#6f42c1", lw=1.7, label="18-subj load-balance bound")
+                axes[0].axvline(4.5, ls="--", lw=1.0, color="#adb5bd", zorder=1)
+                axes[0].text(2.5, s0 * 0.85, "1 Node\n(NVLink)", fontsize=7.3, color="#495057", ha="center")
+                axes[0].text(min(max_w, 9.5), s0 * 0.85, "Multi-Node\n(Slingshot 11)", fontsize=7.3, color="#495057", ha="center")
+
             for _, r in sc_sub.iterrows():
                 if int(r["world_size"]) > 1 and "speedup_vs_w1" in r:
                     axes[0].annotate(
@@ -819,22 +844,36 @@ def main():
                         (r["world_size"], r["mean_samples_per_sec"]),
                         textcoords="offset points",
                         xytext=(-8, 8),
-                        fontsize=8,
+                        fontsize=7.8,
                         color="#1f77b4",
                         fontweight="bold",
                     )
-            rr_row = df_t5[df_t5["run"] == "scaling/w4_round_robin"]
-            if not rr_row.empty:
-                axes[0].scatter(rr_row["world_size"], rr_row["mean_samples_per_sec"], marker="^", s=95, color="#2ca02c", zorder=5, label=f"Sharded SGD (round-robin, {rr_row['speedup_vs_w1'].iloc[0]:.2f}x)")
-            fa_row = df_t5[df_t5["run"] == "scaling/w4_sync_full_allreduce"]
-            if not fa_row.empty:
-                axes[0].scatter(fa_row["world_size"], fa_row["mean_samples_per_sec"], marker="X", s=95, color="#d62728", zorder=5, label=f"Naive Full All-Reduce ({fa_row['speedup_vs_w1'].iloc[0]:.2f}x)")
-            axes[0].set_xticks([1, 2, 3, 4])
-            axes[0].set_ylim(1000, 5650)
+            rr_rows = sc_all[sc_all["batching_mode"] == "round_robin_shard"].sort_values("world_size")
+            if not rr_rows.empty:
+                rr_lbl = (
+                    f"Sharded SGD (round-robin, {rr_rows['speedup_vs_w1'].iloc[0]:.2f}x)"
+                    if len(rr_rows) == 1
+                    else f"Sharded SGD (round-robin, max {rr_rows['speedup_vs_w1'].max():.2f}x)"
+                )
+                axes[0].scatter(rr_rows["world_size"], rr_rows["mean_samples_per_sec"], marker="^", s=95, color="#2ca02c", zorder=5, label=rr_lbl)
+            fa_rows = sc_all[sc_all["comm_mode"] == "full_allreduce"].sort_values("world_size")
+            if not fa_rows.empty:
+                fa_lbl = (
+                    f"Naive Full All-Reduce ({fa_rows['speedup_vs_w1'].iloc[0]:.2f}x)"
+                    if len(fa_rows) == 1
+                    else f"Naive Full All-Reduce (max {fa_rows['speedup_vs_w1'].max():.2f}x)"
+                )
+                axes[0].scatter(fa_rows["world_size"], fa_rows["mean_samples_per_sec"], marker="X", s=95, color="#d62728", zorder=5, label=fa_lbl)
+
+            y_top = max(float(sc_all["mean_samples_per_sec"].max()), float(ideal_arr.max())) * 1.15
+            axes[0].set_xticks(w_ticks)
+            axes[0].set_ylim(min(950.0, s0 * 0.65), y_top)
             axes[0].set_xlabel("Number of A100 GPUs (Ranks)")
             axes[0].set_ylabel("Global Throughput (samples / sec)")
-            axes[0].set_title("Multi-GPU DDP Strong Scaling (4000 ms)")
-            axes[0].legend(fontsize=7.6, loc="upper left")
+            axes[0].set_title(
+                "Multi-Node DDP Strong Scaling (1–5 Nodes)" if max_w > 4 else "Multi-GPU DDP Strong Scaling (4000 ms)"
+            )
+            axes[0].legend(fontsize=7.3, loc="upper left")
         else:
             axes[0].bar(range(len(df_t5)), df_t5["mean_samples_per_sec"], color="#1f77b4")
             axes[0].set_xticks(range(len(df_t5)))
@@ -881,9 +920,11 @@ def main():
         # Panel C: Convergence history across scaling / batching modes
         conv_specs = [
             ("w1_sync", "W=1 Single-GPU (sync)", "-", "#1f77b4", 2.0),
-            ("w4_sync_priv_excl", "W=4 Federated DDP (sync)", "--", "#ff7f0e", 2.0),
+            ("w4_sync_priv_excl", "W=4 1-Node DDP (sync)", "--", "#ff7f0e", 2.0),
+            ("w18_sync_priv_excl", "W=18 5-Node DDP (sync)", "-.", "#9467bd", 1.9),
             ("w4_sync_full_allreduce", "W=4 Full All-Reduce (sync)", ":", "#d62728", 1.8),
             ("w4_round_robin", "W=4 Sharded SGD (round-robin)", "-.", "#2ca02c", 1.8),
+            ("w18_round_robin", "W=18 5-Node Sharded SGD", ":", "#17becf", 1.7),
         ]
         plotted_conv = False
         for c_dir, c_lbl, c_ls, c_col, c_lw in conv_specs:

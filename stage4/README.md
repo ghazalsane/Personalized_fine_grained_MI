@@ -66,10 +66,11 @@ Stage 4 implements **Workload B (Federated Personalization DDP)** from the propo
 | `verify_stage4.py` | Fast self-contained verification test (zero-init identity, deterministic Step-1 gradients, leak-free FiLM scalars, and 4-rank uneven DDP isolation & `W=1` vs `W=4` equivalence) |
 | `analyze_stage4.py` | Login-node statistical aggregator & figure generator (bootstrap 95% CIs, exact sign-flip permutation tests, Wolpaw ITR, ablations, shuffled controls, and DDP scaling plots) |
 | `slurm/submit_stage4_main.sh` | SLURM job (`1 node × 4 A100 GPUs`) running all baselines, Stage 4 ablations, headline Arm A3 (`full`), `full_noea`, and shuffled-scalar controls |
-| `slurm/submit_stage4_scaling.sh` | SLURM job (`1 node × 4 A100 GPUs`) running the `1 -> 2 -> 3 -> 4` GPU scaling curve, `private_excluded` vs. `full_allreduce`, and `sync_all_subjects` vs. `round_robin_shard` |
+| `slurm/submit_stage4_scaling.sh` | SLURM job (`1 node × 4 A100 GPUs`) running the intra-node `1 -> 2 -> 3 -> 4` GPU NVLink scaling curve, `private_excluded` vs. `full_allreduce`, and `sync_all_subjects` vs. `round_robin_shard` |
+| `slurm/submit_stage4_multinode_scaling.sh` | SLURM job (`5 nodes × 4 A100 GPUs`) extending strong scaling across **HPE Slingshot 11** (`W = 6, 8, 9, 12, 16, 18` GPUs, down to 1 subject/GPU) + inter-node `private_excluded` vs. `full_allreduce` |
 | `slurm/submit_stage4_pair_finetune.sh` | SLURM job fine-tuning 28 binary pair heads per `(subject, fold, window)` (`10,080` fold models) from Stage 4 checkpoints (`--no-ea` default; direct counterpart to Arm B `--init 8class`) |
 
-> **Full empirical tables, SLURM job provenance (`62714035`, `62715759`, `62715771`, `62733179`, `62751704`), and hardware telemetry are documented in [`../results/stage4/README.md`](../results/stage4/README.md).**
+> **Full empirical tables, SLURM job provenance (`62714035`, `62715759`, `62715771`, `62733179`, `62751704`, `62772403`, `62781239`), and hardware telemetry are documented in [`../results/stage4/README.md`](../results/stage4/README.md).**
 
 ---
 
@@ -100,13 +101,13 @@ All Perlmutter GPU experiments (13 multi-task variants, 6 multi-GPU scaling/comm
 
 ---
 
-### Figure 3 — Multi-GPU Federated DDP Scaling, Communication Savings & Convergence
+### Figure 3 — 1-to-5 Node Federated DDP Strong Scaling, Communication Savings & Convergence
 
 ![Multi-GPU DDP strong scaling, communication volume reduction, and convergence](../results/stage4/figures/fig3_stage4_ddp_scaling_comm_convergence.png)
 
-> **Figure 3 Caption.** **Left:** Strong-scaling global training throughput (`samples/sec`) on `1, 2, 3, 4` NVIDIA A100-SXM4-40GB GPUs (`4,000 ms` window, 5 outer folds) comparing Federated Personalization DDP (`private_excluded`, `sync_all_subjects`, blue solid curve with speedup labels vs. `W = 1`) against ideal linear scaling (gray dashed), high-frequency subject-sharded SGD (`round_robin_shard`, green triangle, `3.78×`), and naive full-model DDP synchronization (`full_allreduce`, red cross, `3.26×`). **Center:** Cumulative NCCL `AllReduce` communication volume across the 5-fold four-window Stage 4 run (`6,016.6 MB` naive full-model `AllReduce` vs. `5,079.7 MB` with rank-local private-parameter exclusion, saving **`936.9 MB` / `-16.6%`**). **Right:** 8-class inner-validation accuracy trajectories across all 50 training epochs comparing `W = 1` single-GPU training against `W = 4` synchronous Federated DDP, `W = 4` full `AllReduce`, and `W = 4` `round_robin_shard`.
+> **Figure 3 Caption.** **Left:** Strong-scaling global training throughput (`samples/sec`) from `1` to `18` NVIDIA A100-SXM4-40GB GPUs across **`1` to `5` Perlmutter nodes** (`4,000 ms` window, 5 outer folds), comparing Federated Personalization DDP (`private_excluded`, `sync_all_subjects`, blue solid curve with speedup labels vs. `W = 1`) against ideal linear scaling (gray dashed), the discrete 18-subject sharding ceiling $18 / \lceil 18/W \rceil$ (purple dotted), subject-sharded SGD (`round_robin_shard`, green triangles, `3.78×` at `W = 4` and **`17.20×`** at `W = 18`), and naive full-model DDP synchronization (`full_allreduce`, red crosses, `3.26×` at `W = 4` and `12.01×` at `W = 18`). **Center:** Cumulative NCCL `AllReduce` communication volume across the 5-fold four-window Stage 4 run (`6,016.6 MB` naive full-model `AllReduce` vs. `5,079.7 MB` with rank-local private-parameter exclusion, saving **`936.9 MB` / `-16.6%`**). **Right:** 8-class inner-validation accuracy trajectories across all 50 training epochs comparing `W = 1` single-GPU training against `W = 4` (1-node) and `W = 18` (5-node) synchronous Federated DDP, `W = 4` full `AllReduce`, and `W = 4` / `W = 18` `round_robin_shard`.
 
-- **Description & Takeaways:** Strong scaling across `1 -> 2 -> 3 -> 4` A100 GPUs cuts compute+communication time from `1,342.8 s` to `645.7 s` (**`2.08×`, `104.0%` parallel efficiency**), `430.6 s` (**`3.12×`, `104.0%` efficiency**), and **`360.2 s` (`3.73×`, `93.2%` efficiency)** in `sync_all_subjects` (**`355.5 s`, `3.78×`, `94.5%` efficiency** in `round_robin_shard`) — exceeding the theoretical $18 / 5 = 3.60\times$ uneven `[5, 5, 4, 4]` subject-partition ceiling via A100 L2 cache residency. Excluding rank-local private modules saves **`14.6%–17.4%` NCCL `AllReduce` volume** (`936.9–1,171.1 MB` saved) and speeds up 4-GPU training by **`12.5%` wall-clock** over `full_allreduce` (`411.5 s -> 360.2 s`, `+11.7 pp` scaling efficiency), with `rank_locality_verified = True` on 100% of runs.
+- **Description & Takeaways:** Strong scaling across `1 -> 2 -> 3 -> 4 -> 6 -> 8 -> 9 -> 12 -> 16 -> 18` A100 GPUs (`1 -> 5` Perlmutter nodes) cuts compute+communication time from `1,342.8 s` (`W = 1`) down to `360.2 s` (`3.73×`, 1 node), `220.1 s` (**`6.10×`, `101.7%` efficiency** across 2 nodes), `156.3 s` (**`8.59×`, `95.4%` efficiency** across 3 nodes), and **`81.6 s` (`16.46×`, `91.4%` efficiency across 5 nodes)** in `sync_all_subjects` (**`78.1 s`, `17.20×`, `95.6%` efficiency** in `round_robin_shard`), while non-divisors (`W = 8, 12, 16`) track the exact $18 / \lceil 18/W \rceil$ load-balance staircase. Excluding rank-local private modules speeds up 1-node (`W = 4`, NVLink) training by **`12.5%`** (`411.5 s -> 360.2 s`, `+11.7 pp` efficiency) and **5-node (`W = 18`, HPE Slingshot 11) training by `27.0%` (`111.8 s -> 81.6 s`, `+24.7 pp` efficiency gain over `full_allreduce`!)**, with `rank_locality_verified = True` on 100% of runs.
 
 ---
 
@@ -129,9 +130,9 @@ When presenting Phase 4 in Week 15, frame each design choice directly around the
 | **Weeks 2–3** | Distributed Paradigms & PyTorch DDP (`Reducer`, `no_sync`) | Transitioned from embarrassingly parallel SLURM arrays (**Workload A**, Stages 1–3) to **Hybrid Data + Sharded-State DDP (Workload B)** using `no_sync()` microbatch accumulation with exact $\frac{W}{18}$ loss scaling across uneven `[5, 5, 4, 4]` subject shards. |
 | **Weeks 4–5** | Large-Batch Optimization & ZeRO State Partitioning | Partitioned per-subject parameters, gradients, and Adam moments ($m_t, v_t$) strictly rank-locally (`rank_locality_verified = True`); compared synchronous large-batch updates (`sync_all_subjects`, $B_{\mathrm{eff}}=576$, `14.32%`) vs. frequent sharded SGD (`round_robin_shard`, $B_{\mathrm{eff}}=128$, `15.05%`). |
 | **Weeks 7–8** | Foundation Pretraining & PEFT / Low-Rank Adapters | Pooled `3,456`-trial multi-subject pretraining slashed the 8-class val–test gap from `+5.09 pp` to **`+0.28 pp`**; adapted subjects via rank-8 CP tensor adapters (`1,136` params/subj = `1.1%` of `conv_spat`) + `[Pair-FT]` (`61.62%` cascade). |
-| **Week 9** | Scaling Efficiency, Load-Balance Roofline & Energy | Measured **`104.0%` super-linear L2-cache scaling** at `W = 2, 3`, beat the $18/5 = 3.60\times$ load-imbalance bound at `W = 4` (**`3.73×`–`3.78×`**), and cut training energy ~18× vs. Stage 2 grid search (`~0.23 kWh` vs. `4.10 kWh`). |
-| **Week 12** | HPC Topology (Perlmutter NVLink, Cgroups, Lustre I/O) | Resolved SLURM `--gpus-per-task=1` cgroup masking of NVLink P2P IPC via `--gpus-per-node=4 --gpu-bind=none` + `device_id=local_rank`, and eliminated Lustre `stat()` storms via container `pytorch/2.8.0` + `PYTHONNOUSERSITE=1` + rank-sharded `.npz` I/O. |
-| **Weeks 13–14** | Collective Communication & Sparsification | Achieved **100% lossless `-14.6%` to `-17.4%` NCCL `AllReduce` byte reduction** (`936.9–1,171.1 MB` saved) by structurally excluding private modules from DDP buckets, yielding a **`12.5%` 4-GPU wall-time speedup** (`411.5 s -> 360.2 s`), and decoupled `destroy_process_group()` before Rank-0 calibration to prevent 10-min NCCL timeouts. |
+| **Week 9** | Scaling Efficiency, Load-Balance Roofline & Energy | Measured **`104.0%`–`101.7%` cache super-linearity** through 2 nodes (`W = 2, 3, 6`), tracked the exact $18 / \lceil 18/W \rceil$ load-balance staircase at `W = 4, 8, 12, 16`, and reached **`16.46×` (`91.4%` eff)** / **`17.20×` (`95.6%` eff)** across **5 nodes (`W = 18`, 1 subj/GPU)**. |
+| **Week 12** | HPC Topology (Perlmutter NVLink, Slingshot 11, Lustre) | Resolved SLURM `--gpus-per-task=1` NVLink P2P cgroup masking, pinned multi-step `--nodelist` topology across HPE Slingshot 11, and eliminated Lustre metadata contention via Rank-0 `.npz` verification broadcast + container `pytorch/2.8.0`. |
+| **Weeks 13–14** | Collective Communication & Sparsification | Lossless `-14.6%` to `-17.4%` `AllReduce` byte exclusion sped up 1-node (`W = 4`, NVLink) training by **`12.5%`** (`+11.7 pp` eff) and **5-node (`W = 18`, Slingshot 11) training by `27.0%` (`111.8 s -> 81.6 s`, `+24.7 pp` eff over `full_allreduce`!)**. |
 
 ---
 
@@ -174,17 +175,15 @@ Measures `1, 2, 3, 4` GPU throughput scaling, `private_excluded` vs. `full_allre
 sbatch /pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/stage4/slurm/submit_stage4_scaling.sh
 ```
 
-**Optional Multi-Node Scaling (6, 9, or 18 A100 GPUs across nodes):**
-To extend the scaling curve beyond 1 node (e.g., `9` GPUs across `3` nodes = `2` subjects/GPU, or `18` GPUs across `5` nodes = `1` subject/GPU), run:
+**Step 2b: Multi-Node Strong Scaling Across HPE Slingshot 11 (`2 -> 5` Nodes, `6 -> 18` A100 GPUs):**
+To extend the 1-node NVLink curve (`W = 1..4`) across `2, 3, 4, 5` Perlmutter nodes (`W = 6, 8, 9, 12, 16, 18` GPUs, reaching 1 subject per GPU + inter-node `private_excluded` vs. `full_allreduce`), submit the dedicated multi-node job (~20 min runtime; automatically updates `table5` and `fig3` when finished):
 ```bash
-# Example: 9 GPUs across 3 nodes (2 subjects per rank)
-sbatch --nodes=3 --ntasks=9 --ntasks-per-node=3 --gpus-per-node=4 --time=00:30:00 \
-  --account=m4431_g --qos=regular --constraint="gpu&hbm40g" \
-  --wrap="export PYTHONNOUSERSITE=1 && module load pytorch/2.8.0 && \
-          export MI_DRIVE_ROOT=/pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/Data && \
-          srun --nodes=3 --ntasks=9 --ntasks-per-node=3 --gpus-per-node=4 --gpu-bind=none python /pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/stage4/run_stage4.py \
-          --variant full --out-root /pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/results/stage4_scaling \
-          --run-tag w9_multinode_priv_excl --windows 4000 --folds 0,1,2,3,4"
+# Full 5-node curve up to W=18 (1 subject/GPU) in regular QOS:
+sbatch /pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/stage4/slurm/submit_stage4_multinode_scaling.sh
+
+# Or fast-turnaround 4-node alternative (up to W=16) in Perlmutter debug QOS (<=30 min):
+sbatch --qos=debug --nodes=4 --time=00:30:00 \
+  /pscratch/sd/s/s_ahmed/Personalized_fine_grained_MI/stage4/slurm/submit_stage4_multinode_scaling.sh
 ```
 
 ### Step 3 *(Optional)*: Binary Pairwise Head Fine-Tuning

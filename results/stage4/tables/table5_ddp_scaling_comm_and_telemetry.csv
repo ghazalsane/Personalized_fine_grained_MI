@@ -18,3 +18,11 @@ scaling/w3_sync_priv_excl,3,private_excluded,sync_all_subjects,443.12,430.63,401
 scaling/w4_round_robin,4,private_excluded,round_robin_shard,365.82,355.51,4861.1,0.703,15000,6866.913,8037.987,1171.074,14.57,True,994.3,15.052,3.78,94.5
 scaling/w4_sync_full_allreduce,4,full_allreduce,sync_all_subjects,421.92,411.51,4199.5,0.608,3000,1607.597,1607.597,0.0,14.57,True,995.1,14.253,3.26,81.5
 scaling/w4_sync_priv_excl,4,private_excluded,sync_all_subjects,370.24,360.19,4797.7,0.694,3000,1373.382,1607.597,234.215,14.57,True,994.7,14.323,3.73,93.2
+scaling/w6_sync_priv_excl,6,private_excluded,sync_all_subjects,226.59,220.13,7852.7,1.136,3000,1373.382,1607.597,234.215,14.57,True,994.7,14.41,6.1,101.7
+scaling/w8_sync_priv_excl,8,private_excluded,sync_all_subjects,234.75,229.11,7543.9,1.091,3000,1373.382,1607.597,234.215,14.57,True,990.1,14.288,5.86,73.2
+scaling/w9_sync_priv_excl,9,private_excluded,sync_all_subjects,160.45,156.26,11062.6,1.601,3000,1373.382,1607.597,234.215,14.57,True,990.1,14.583,8.59,95.4
+scaling/w12_sync_priv_excl,12,private_excluded,sync_all_subjects,158.44,154.51,11184.5,1.618,3000,1373.382,1607.597,234.215,14.57,True,990.1,14.375,8.69,72.4
+scaling/w16_sync_priv_excl,16,private_excluded,sync_all_subjects,158.43,154.63,11178.3,1.617,3000,1373.382,1607.597,234.215,14.57,True,990.1,14.323,8.68,54.2
+scaling/w18_round_robin,18,private_excluded,round_robin_shard,80.33,78.06,22141.3,3.203,3000,1373.382,1607.597,234.215,14.57,True,989.7,14.062,17.2,95.6
+scaling/w18_sync_full_allreduce,18,full_allreduce,sync_all_subjects,114.05,111.81,15456.0,2.236,3000,1607.597,1607.597,0.0,14.57,True,990.2,14.74,12.01,66.7
+scaling/w18_sync_priv_excl,18,private_excluded,sync_all_subjects,83.91,81.6,21205.1,3.068,3000,1373.382,1607.597,234.215,14.57,True,989.7,14.688,16.46,91.4

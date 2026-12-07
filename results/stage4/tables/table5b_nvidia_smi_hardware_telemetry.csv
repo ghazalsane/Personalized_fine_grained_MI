@@ -1,6 +1,8 @@
 log_file,samples,gpu_util_mean_pct,gpu_util_max_pct,vram_mean_mib,vram_peak_mib,power_mean_w,power_max_w,temp_mean_c,est_energy_kwh
 gpu_usage_main_62715771.csv,4956,78.72,100.0,4063.9,5225.0,218.8,297.1,48.1,3.0126
 gpu_usage_main_62733179.csv,612,55.69,100.0,2982.1,4655.0,177.3,293.0,45.8,0.3013
+gpu_usage_multinode_62772403.csv,924,6.61,96.0,256.3,2783.0,71.5,284.0,31.9,0.1836
+gpu_usage_multinode_62781239.csv,576,59.3,100.0,2034.3,2915.0,185.5,283.1,43.7,0.2968
 gpu_usage_pairft_62714035.csv,3208,83.37,100.0,3660.9,4101.0,216.9,294.6,45.6,1.9327
 gpu_usage_pairft_62751704.csv,3040,81.41,100.0,3513.0,4101.0,224.0,297.1,46.8,1.8918
 gpu_usage_scaling_62713985.csv,664,19.12,98.0,527.8,2285.0,97.2,279.4,34.6,0.1793
